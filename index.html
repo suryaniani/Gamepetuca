@@ -1,0 +1,2678 @@
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import {
+  Volume2, VolumeX, Maximize, Minimize, Home, HelpCircle, User,
+  Star, Award, BookOpen, Ear, Puzzle, Search, RotateCcw, ArrowLeft,
+  ArrowRight, Play, CheckCircle2, Sparkles, Settings, RefreshCw,
+  Upload, Trash2, X, Music, Speaker, Trophy, ChevronRight, Smile, Edit3, Users
+} from 'lucide-react';
+
+/**
+ * ============================================================================
+ * DATA MATERI ALFABET LENGKAP A - Z
+ * ============================================================================
+ */
+const ALPHABET_DATA = [
+  { letter: 'A', lower: 'a', word: 'Apel', color: 'from-rose-400 to-red-500', bg: 'bg-rose-100', border: 'border-rose-400', text: 'text-rose-600' },
+  { letter: 'B', lower: 'b', word: 'Bola', color: 'from-sky-400 to-blue-500', bg: 'bg-sky-100', border: 'border-sky-400', text: 'text-sky-600' },
+  { letter: 'C', lower: 'c', word: 'Cicak', color: 'from-emerald-400 to-green-500', bg: 'bg-emerald-100', border: 'border-emerald-400', text: 'text-emerald-600' },
+  { letter: 'D', lower: 'd', word: 'Dadu', color: 'from-amber-400 to-orange-500', bg: 'bg-amber-100', border: 'border-amber-400', text: 'text-amber-600' },
+  { letter: 'E', lower: 'e', word: 'Es', color: 'from-cyan-400 to-teal-500', bg: 'bg-cyan-100', border: 'border-cyan-400', text: 'text-cyan-600' },
+  { letter: 'F', lower: 'f', word: 'Foto', color: 'from-violet-400 to-purple-500', bg: 'bg-violet-100', border: 'border-violet-400', text: 'text-violet-600' },
+  { letter: 'G', lower: 'g', word: 'Gajah', color: 'from-slate-400 to-indigo-500', bg: 'bg-indigo-100', border: 'border-indigo-400', text: 'text-indigo-600' },
+  { letter: 'H', lower: 'h', word: 'Harimau', color: 'from-orange-400 to-amber-600', bg: 'bg-orange-100', border: 'border-orange-400', text: 'text-orange-600' },
+  { letter: 'I', lower: 'i', word: 'Ikan', color: 'from-blue-400 to-cyan-500', bg: 'bg-blue-100', border: 'border-blue-400', text: 'text-blue-600' },
+  { letter: 'J', lower: 'j', word: 'Jeruk', color: 'from-orange-400 to-yellow-500', bg: 'bg-yellow-100', border: 'border-yellow-400', text: 'text-orange-600' },
+  { letter: 'K', lower: 'k', word: 'Kucing', color: 'from-pink-400 to-rose-500', bg: 'bg-pink-100', border: 'border-pink-400', text: 'text-pink-600' },
+  { letter: 'L', lower: 'l', word: 'Lampu', color: 'from-yellow-400 to-amber-500', bg: 'bg-yellow-100', border: 'border-yellow-400', text: 'text-amber-600' },
+  { letter: 'M', lower: 'm', word: 'Mangga', color: 'from-lime-400 to-green-500', bg: 'bg-lime-100', border: 'border-lime-400', text: 'text-lime-700' },
+  { letter: 'N', lower: 'n', word: 'Nanas', color: 'from-yellow-400 to-orange-500', bg: 'bg-amber-100', border: 'border-amber-400', text: 'text-amber-600' },
+  { letter: 'O', lower: 'o', word: 'Obor', color: 'from-red-400 to-orange-500', bg: 'bg-orange-100', border: 'border-orange-400', text: 'text-red-600' },
+  { letter: 'P', lower: 'p', word: 'Pisang', color: 'from-yellow-300 to-yellow-500', bg: 'bg-yellow-100', border: 'border-yellow-400', text: 'text-yellow-700' },
+  { letter: 'Q', lower: 'q', word: 'Quran', color: 'from-emerald-500 to-teal-600', bg: 'bg-emerald-100', border: 'border-emerald-400', text: 'text-emerald-700' },
+  { letter: 'R', lower: 'r', word: 'Rumah', color: 'from-rose-400 to-pink-500', bg: 'bg-rose-100', border: 'border-rose-400', text: 'text-rose-600' },
+  { letter: 'S', lower: 's', word: 'Sapi', color: 'from-sky-400 to-indigo-500', bg: 'bg-sky-100', border: 'border-sky-400', text: 'text-sky-700' },
+  { letter: 'T', lower: 't', word: 'Topi', color: 'from-purple-400 to-indigo-500', bg: 'bg-purple-100', border: 'border-purple-400', text: 'text-purple-600' },
+  { letter: 'U', lower: 'u', word: 'Ular', color: 'from-green-400 to-emerald-600', bg: 'bg-green-100', border: 'border-green-400', text: 'text-green-700' },
+  { letter: 'V', lower: 'v', word: 'Vas', color: 'from-fuchsia-400 to-pink-500', bg: 'bg-fuchsia-100', border: 'border-fuchsia-400', text: 'text-fuchsia-600' },
+  { letter: 'W', lower: 'w', word: 'Wortel', color: 'from-orange-400 to-red-500', bg: 'bg-orange-100', border: 'border-orange-400', text: 'text-orange-600' },
+  { letter: 'X', lower: 'x', word: 'Xilofon', color: 'from-indigo-400 to-blue-600', bg: 'bg-indigo-100', border: 'border-indigo-400', text: 'text-indigo-600' },
+  { letter: 'Y', lower: 'y', word: 'Yoyo', color: 'from-red-400 to-pink-500', bg: 'bg-red-100', border: 'border-red-400', text: 'text-red-600' },
+  { letter: 'Z', lower: 'z', word: 'Zebra', color: 'from-teal-400 to-cyan-600', bg: 'bg-teal-100', border: 'border-teal-400', text: 'text-teal-700' },
+];
+
+/**
+ * ============================================================================
+ * MESIN AUDIO INTERAKTIF (WEB AUDIO API BGM + SFX + AUTO-DUCKING)
+ * ============================================================================
+ */
+class PetucaAudioEngine {
+  constructor() {
+    this.ctx = null;
+    this.bgmGain = null;
+    this.bgmInterval = null;
+    this.isBgmPlaying = false;
+    this.bgmVolume = 0.25;
+    this.sfxEnabled = true;
+    this.isDucked = false;
+    this.noteIndex = 0;
+  }
+
+  initContext() {
+    if (!this.ctx && typeof window !== 'undefined') {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) {
+        this.ctx = new AudioCtx();
+        this.bgmGain = this.ctx.createGain();
+        this.bgmGain.gain.value = this.bgmVolume;
+        this.bgmGain.connect(this.ctx.destination);
+      }
+    }
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+  }
+
+  setBgmVolume(vol) {
+    this.bgmVolume = vol;
+    if (this.bgmGain && this.ctx) {
+      const targetVol = this.isDucked ? vol * 0.15 : vol;
+      this.bgmGain.gain.setTargetAtTime(targetVol, this.ctx.currentTime, 0.08);
+    }
+  }
+
+  duckBgm(duck) {
+    this.isDucked = duck;
+    if (this.bgmGain && this.ctx) {
+      const targetVol = duck ? this.bgmVolume * 0.12 : this.bgmVolume;
+      this.bgmGain.gain.setTargetAtTime(targetVol, this.ctx.currentTime, 0.08);
+    }
+  }
+
+  startBgm() {
+    this.initContext();
+    if (this.isBgmPlaying || !this.ctx) return;
+    this.isBgmPlaying = true;
+
+    const melody = [
+      261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 349.23,
+      440.00, 392.00, 329.63, 293.66, 261.63, 392.00, 329.63, 261.63
+    ];
+
+    this.bgmInterval = setInterval(() => {
+      if (!this.isBgmPlaying || !this.ctx || this.bgmVolume <= 0.01) return;
+      try {
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const noteGain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(melody[this.noteIndex % melody.length], now);
+
+        noteGain.gain.setValueAtTime(0.001, now);
+        noteGain.gain.exponentialRampToValueAtTime(0.16, now + 0.05);
+        noteGain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+
+        osc.connect(noteGain);
+        noteGain.connect(this.bgmGain);
+        osc.start(now);
+        osc.stop(now + 0.45);
+        this.noteIndex += 1;
+      } catch (e) {
+        // Abaikan error audio jika browser memblokir sementara
+      }
+    }, 480);
+  }
+
+  stopBgm() {
+    this.isBgmPlaying = false;
+    if (this.bgmInterval) {
+      clearInterval(this.bgmInterval);
+      this.bgmInterval = null;
+    }
+  }
+
+  playSfx(type) {
+    if (!this.sfxEnabled) return;
+    this.initContext();
+    if (!this.ctx) return;
+
+    const now = this.ctx.currentTime;
+    try {
+      if (type === 'click') {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(760, now + 0.08);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      } else if (type === 'correct') {
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+          gain.gain.setValueAtTime(0.22, now + idx * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.25);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + idx * 0.09);
+          osc.stop(now + idx * 0.09 + 0.28);
+        });
+      } else if (type === 'wrong') {
+        [330, 293.66].forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+          gain.gain.setValueAtTime(0.18, now + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.22);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 0.25);
+        });
+      } else if (type === 'navigate') {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(400, now);
+        osc.frequency.exponentialRampToValueAtTime(600, now + 0.12);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      }
+    } catch (e) {
+      // Abaikan error audio
+    }
+  }
+}
+
+const audioEngine = new PetucaAudioEngine();
+
+/**
+ * ============================================================================
+ * KOMPONEN ILUSTRASI BENDA LENGKAP A - Z (GAMBAR IMGUR + CADANGAN SVG VEKTOR)
+ * ============================================================================
+ */
+const CUSTOM_ITEM_IMAGES = {
+  A: 'https://i.imgur.com/YzebEpK.png', // Apel
+  B: 'https://i.imgur.com/2Fl15vR.png', // Bola
+  C: 'https://i.imgur.com/bV0oLxF.png', // Cicak
+  E: 'https://i.imgur.com/ba7nBKn.png', // Es
+  G: 'https://i.imgur.com/Ush42lr.png', // Gajah
+  H: 'https://i.imgur.com/ztgPBrq.png', // Harimau
+  I: 'https://i.imgur.com/pBlCsP7.png', // Ikan
+  J: 'https://i.imgur.com/uI4mwky.png', // Jeruk
+  K: 'https://i.imgur.com/x719lXM.png', // Kucing
+  M: 'https://i.imgur.com/xC3xIJa.png', // Mangga
+  O: 'https://i.imgur.com/6OErAoC.png', // Obor
+  P: 'https://i.imgur.com/L13EcL0.png', // Pisang
+  Q: 'https://i.imgur.com/Kf1WqW0.png', // Quran
+  S: 'https://i.imgur.com/mR7TCTj.png', // Sapi
+  T: 'https://i.imgur.com/Hhgo2mz.png', // Topi
+  U: 'https://i.imgur.com/XJMFYrN.png', // Ular
+  V: 'https://i.imgur.com/3qpkpLr.png', // Vas
+  W: 'https://i.imgur.com/UqjnXQ7.png', // Wortel
+  X: 'https://i.imgur.com/QggLoWO.png', // Xilofon
+  Y: 'https://i.imgur.com/u8cO1Zi.png', // Yoyo
+  Z: 'https://i.imgur.com/OnyzhG7.png', // Zebra
+};
+
+function ItemIllustration({ letter, className = 'w-36 h-36' }) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [letter]);
+
+  const customUrl = CUSTOM_ITEM_IMAGES[letter];
+
+  if (customUrl && !imgFailed) {
+    return (
+      <div className={`${className} mx-auto flex items-center justify-center p-1`}>
+        <img
+          src={customUrl}
+          alt={`Ilustrasi huruf ${letter}`}
+          onError={() => setImgFailed(true)}
+          className="w-full h-full object-contain drop-shadow-md rounded-2xl"
+        />
+      </div>
+    );
+  }
+
+  const common = `${className} mx-auto drop-shadow-md`;
+
+  switch (letter) {
+    case 'A': // Apel
+      return (
+        <svg viewBox="0 0 120 120" className={common}>
+          <path d="M60 32 C60 18, 72 12, 76 16" stroke="#78350F" strokeWidth="6" fill="none" strokeLinecap="round" />
+          <path d="M62 24 C76 14, 92 20, 84 32 C76 36, 65 30, 62 24 Z" fill="#22C55E" />
+          <path d="M60 36 C35 28, 22 52, 28 78 C33 98, 48 106, 60 100 C72 106, 87 98, 92 78 C98 52, 85 28, 60 36 Z" fill="#EF4444" />
+          <ellipse cx="43" cy="55" rx="6" ry="12" transform="rotate(-20 43 55)" fill="#FCA5A5" opacity="0.7" />
+        </svg>
+      );
+    case 'B': // Bola
+      return (
+        <svg viewBox="0 0 120 120" className={common}>
+          <circle cx="60" cy="60" r="44" fill="#FFFFFF" stroke="#1E293B" strokeWidth="4" />
+          <polygon points="60,40 76,52 70,71 50,71 44,52" fill="#1E293B" />
+          <polygon points="60,16 74,26 60,34 46,26" fill="#3B82F6" />
+          <polygon points="98,48 92,66 80,58 84,42" fill="#EF4444" />
+          <polygon points="22,48 28,66 40,58 36,42" fill="#F59E0B" />
+          <polygon points="40,96 54,84 66,84 80,96" fill="#22C55E" />
+        </svg>
+      );
+    case 'C': // Cicak
+      return (
+        <svg viewBox="0 0 120 120" className={common}>
+          <path d="M25 85 Q15 65 35 60 Q55 55 75 40 Q92 28 98 38 Q102 48 85 55 Q65 65 45 78 Q32 88 25 85 Z" fill="#22C55E" stroke="#15803D" strokeWidth="3" />
+          <circle cx="92" cy="37" r="3" fill="#1E293B" />
+          <path d="M55 52 L45 40 M70 43 L62 30 M52 68 L62 80 M72 58 L82 70" stroke="#15803D" strokeWidth="4" strokeLinecap="round" />
+        </svg>
+      );
+    case 'D': // Dadu
+      return (
+        <svg viewBox="0 0 120 120" className={common}>
+          <rect x="24" y="24" width="72" height="72" rx="16" fill="#FFFBEB" stroke="#F59E0B" strokeWidth="5" />
+          <circle cx="42" cy="42" r="7" fill="#EF4444" />
+          <circle cx="78" cy="42" r="7" fill="#EF4444" />
+          <circle cx="60" cy="60" r="7" fill="#3B82F6" />
+          <circle cx="42" cy="78" r="7" fill="#EF4444" />
+          <circle cx="78" cy="78" r="7" fill="#EF4444" />
+        </svg>
+      );
+    case 'E': // Es Krim
+      return (
+        <svg viewBox="0 0 120 120" className={common}>
+          <polygon points="40,58 80,58 60,108" fill="#F59E0B" stroke="#B45309" strokeWidth="3" />
+          <line x1="47" y1="70" x2="73" y2="70" stroke="#B45309" strokeWidth="2" />
+          <line x1="52" y1="84" x2="68" y2="84" stroke="#B45309" strokeWidth="2" />
+          <circle cx="60" cy="46" r="24" fill="#F472B6" />
+          <circle cx="45" cy="54" r="10" fill="#F472B6" />
+          <circle cx="75" cy="54" r="10" fill="#F472B6" />
+          <circle cx="60" cy="20" r="6" fill="#EF4444" />
+        </svg>
+      );
+    case 'F': // Foto
+      return (
+        <svg viewBox="0 0 120 120" className={common}>
+          <rect x="20" y="34" width="80" height="58" rx="12" fill="#8B5CF6" stroke="#5B21B6" strokeWidth="4" />
+          <rect x="44" y="24" width="32" height="12" rx="4" fill="#A78BFA" />
+          <circle cx="60" cy="63" r="19" fill="#E0E7FF" stroke="#1E1B4B" strokeWidth="4" />
+          <circle cx="60" cy="63" r="10" fill="#38BDF8" />
+          <circle cx="86" cy="45" r="5" fill="#FDE047" />
+        </svg>
+      );
+    case 'G': // Gajah
+      return (
+        <svg viewBox="0 0 120 120" className={common}>
+          <ellipse cx="32" cy="58" rx="16" ry="24" fill="#94A3B8" />
+          <ellipse cx="88" cy="58" rx="16" ry="24" fill="#94A3B8" />
+          <circle cx="60" cy="56" r="28" fill="#CBD5E1" />
+          <path d="M54 64 Q54 96 72 96 Q78 96 76 88 Q66 88 66 64 Z" fill="#CBD5E1" stroke="#64748B" strokeWidth="2" />
+          <circle cx="49" cy="50" r="4" fill="#1E293B" />
+          <circle cx="71" cy="50" r="4" fill="#1E293B" />
+        </svg>
+      );
+    case 'H': // Harimau
+      return (
+        <svg viewBox="0 0 120 120" className={common}>
+          <circle cx="34" cy="34" r="12" fill="#F97316" />
+          <circle cx="86" cy="34" r="12" fill="#F97316" />
+          <circle cx="60" cy="62" r="34" fill="#FB923C" />
+          <path d="M52 32 L60 42 L68 32 M30 56 L42 60 L30 66 M90 56 L78 60 L90 66" stroke="#1E293B" strokeWidth="4" fill="none" strokeLinecap="round" />
+          <ellipse cx="60" cy="72" rx="14" ry="10" fill="#FFF7ED" />
+          <polygon points="55,67 65,67 60,73" fill="#EC4899" />
+          <circle cx="47" cy="55" r="4" fill="#1E293B" />
+          <circle cx="73" cy="55" r="4" fill="#1E293B" />
+        </svg>
+      );
+    case 'I': // Ikan
+      return (
+        <svg viewBox="0 0 120 120" className={common}>
+          <polygon points="84,60 108,38 104,60 108,82" fill="#F59E0B" />
+          <ellipse cx="54" cy="60" rx="36" ry="24" fill="#38BDF8" />
+          <polygon points="48,36 62,22 68,38" fill="#0284C7" />
+          <circle cx="34" cy="54" r="5" fill="#FFFFFF" />
+          <circle cx="33" cy="54" r="2.5" fill="#0F172A" />
+          <path d="M50 48 Q58 60 50 72 M62 48 Q70 60 62 72" stroke="#E0F2FE" strokeWidth="3" fill="none" />
+        </svg>
+      );
+    case 'J': // Jeruk
+      return (
+        <svg viewBox="0 0 120 120" className={common}>
+          <circle cx="60" cy="64" r="36" fill="#F97316" />
+          <path d="M60 28 L60 16" stroke="#15803D" strokeWidth="5" strokeLinecap="round" />
+          <ellipse cx="72" cy="22" rx="12" ry="6" transform="rotate(-20 72 22)" fill="#22C55E" />
+          <circle cx="46" cy="52" r="3" fill="#FDBA74" />
+          <circle cx="54" cy="46" r="2.5" fill="#FDBA74" />
+          <circle cx="44" cy="64" r="2.5" fill="#FDBA74" />
+        </svg>
+      );
+    case 'K': // Kucing
+      return (
+        <svg viewBox="0 0 120 120" className={common}>
+          <polygon points="30,52 34,22 54,40" fill="#F472B6" />
+          <polygon points="90,52 86,22 66,40" fill="#F472B6" />
+          <circle cx="60" cy="66" r="32" fill="#FBCFE8" stroke="#EC4899" strokeWidth="3" />
+          <circle cx="48" cy="60" r="4" fill="#1E293B" />
+          <circle cx="72" cy="60" r="4" fill="#1E293B" />
+          <polygon points="56,69 64,69 60,74" fill="#EC4899" />
+          <path d="M24 66 L42 68 M24 74 L42 73 M96 66 L78 68 M96 74 L78 73" stroke="#9D174D" strokeWidth="2.5" strokeLinecap="round" />
+        </svg>
+      );
+    case 'L': // Lampu
+      return (
+        <svg viewBox="0 0 120 120" className={common}>
+          <path d="M42 56 C42 32, 78 32, 78 56 C78 68, 70 72, 68 80 L52 80 C50 72, 42 68, 42 56 Z" fill="#FDE047" stroke="#EAB308" strokeWidth="3" />
+          <rect x="49" y="80" width="22" height="14" rx="4" fill="#64748B" />
+          <path d="M60 14 L60 22 M26 52 L34 52 M86 52 L94 52 M34 26 L40 32 M86 26 L80 32" stroke="#FACC15" strokeWidth="4" strokeLinecap="round" />
+        </svg>
+      );
+    case 'M': // Mangga
+      return (
+        <svg viewBox="0 0 120 120" className={common}>
+          <path d="M64 26 C86 26, 94 54, 82 80 C72 100, 44 102, 34 86 C26 74, 38 62, 44 46 C48 34, 52 26, 64 26 Z" fill="#84CC16" />
+          <path d="M64 26 C78 28, 86 44, 80 62 C70 50, 56 42, 64 26 Z" fill="#FACC15" opacity="0.85" />
+          <path d="M64 26 L66 15" stroke="#713F12" strokeWidth="4" strokeLinecap="round" />
+        </svg>
+      );
+    case 'N': // Nanas
+      return (
+        <svg viewBox="0 0 120 120" className={common}>
+          <path d="M60 36 L44 14 L56 28 L60 10 L64 28 L76 14 Z" fill="#16A34A" />
+          <ellipse cx="60" cy="68" rx="26" ry="34" fill="#FACC15" stroke="#CA8A04" strokeWidth="3" />
+          <path d="M42 52 L78 84 M78 52 L42 84 M46 42 L74 70 M74 42 L46 70" stroke="#CA8A04" strokeWidth="2.5" />
+        </svg>
+      );
+    case 'O': // Obor
+      return (
+        <svg viewBox="0 0 120 120" className={common}>
+          <polygon points="48,54 72,54 65,104 55,104" fill="#92400E" />
+          <path d="M60 14 C74 30, 80 44, 60 54 C40 44, 46 30, 60 14 Z" fill="#EF4444" />
+          <path d="M60 26 C68 36, 70 46, 60 52 C50 46, 52 36, 60 26 Z" fill="#FACC15" />
+        </svg>
+      );
+    case 'P': // Pisang
+      return (
+        <svg viewBox="0 0 120 120" className={common}>
+          <path d="M32 32 C34 74, 66 94, 96 82 C84 98, 46 102, 28 74 C20 60, 24 42, 32 32 Z" fill="#FACC15" stroke="#CA8A04" strokeWidth="3" />
+          <rect x="28" y="27" width="8" height="7" rx="2" fill="#78350F" />
+        </svg>
+      );
+    case 'Q': // Quran
+      return (
+        <svg viewBox="0 0 120 120" className={common}>
+          <path d="M22 36 L60 44 L98 36 L98 86 L60 94 L22 86 Z" fill="#10B981" stroke="#047857" strokeWidth="4" />
+          <path d="M28 40 L60 47 L92 40 L92 80 L60 87 L28 80 Z" fill="#ECFDF5" />
+          <line x1="60" y1="47" x2="60" y2="87" stroke="#059669" strokeWidth="3" />
+          <path d="M36 56 L52 58 M36 66 L52 68 M68 58 L84 56 M68 68 L84 66" stroke="#10B981" strokeWidth="3" strokeLinecap="round" />
+        </svg>
+      );
+    case 'R': // Rumah
+      return (
+        <svg viewBox="0 0 120 120" className={common}>
+          <polygon points="60,20 18,56 102,56" fill="#EF4444" stroke="#B91C1C" strokeWidth="3" />
+          <rect x="30" y="56" width="60" height="44" rx="4" fill="#FEF3C7" stroke="#D97706" strokeWidth="3" />
+          <rect x="52" y="72" width="16" height="28" fill="#92400E" />
+          <rect x="36" y="64" width="12" height="12" fill="#38BDF8" />
+          <rect x="72" y="64" width="12" height="12" fill="#38BDF8" />
+        </svg>
+      );
+    case 'S': // Sapi
+      return (
+        <svg viewBox="0 0 120 120" className={common}>
+          <ellipse cx="60" cy="62" rx="32" ry="30" fill="#FFFFFF" stroke="#334155" strokeWidth="3" />
+          <circle cx="44" cy="48" r="9" fill="#1E293B" />
+          <circle cx="76" cy="52" r="7" fill="#1E293B" />
+          <ellipse cx="60" cy="76" rx="22" ry="14" fill="#FBCFE8" />
+          <circle cx="52" cy="76" r="3" fill="#9D174D" />
+          <circle cx="68" cy="76" r="3" fill="#9D174D" />
+          <circle cx="48" cy="56" r="4" fill="#1E293B" />
+          <circle cx="72" cy="56" r="4" fill="#1E293B" />
+        </svg>
+      );
+    case 'T': // Topi
+      return (
+        <svg viewBox="0 0 120 120" className={common}>
+          <path d="M32 68 C32 40, 88 40, 88 68 Z" fill="#8B5CF6" />
+          <ellipse cx="60" cy="70" rx="46" ry="12" fill="#6D28D9" />
+          <rect x="32" y="60" width="56" height="8" fill="#FACC15" />
+        </svg>
+      );
+    case 'U': // Ular
+      return (
+        <svg viewBox="0 0 120 120" className={common}>
+          <path d="M28 84 Q45 50 65 74 Q82 92 86 52 Q88 34 72 34" stroke="#22C55E" strokeWidth="14" fill="none" strokeLinecap="round" />
+          <circle cx="70" cy="34" r="10" fill="#16A34A" />
+          <circle cx="67" cy="31" r="2.5" fill="#FFFFFF" />
+          <path d="M60 35 L50 32 M60 35 L50 38" stroke="#EF4444" strokeWidth="2.5" strokeLinecap="round" />
+        </svg>
+      );
+    case 'V': // Vas
+      return (
+        <svg viewBox="0 0 120 120" className={common}>
+          <circle cx="60" cy="30" r="12" fill="#F43F5E" />
+          <circle cx="60" cy="30" r="5" fill="#FACC15" />
+          <line x1="60" y1="42" x2="60" y2="56" stroke="#16A34A" strokeWidth="4" />
+          <path d="M44 56 L76 56 L84 96 L36 96 Z" fill="#38BDF8" stroke="#0284C7" strokeWidth="3" />
+        </svg>
+      );
+    case 'W': // Wortel
+      return (
+        <svg viewBox="0 0 120 120" className={common}>
+          <path d="M60 32 L46 14 M60 32 L60 12 M60 32 L74 14" stroke="#16A34A" strokeWidth="5" strokeLinecap="round" />
+          <polygon points="42,32 78,32 60,104" fill="#F97316" />
+          <line x1="48" y1="48" x2="62" y2="48" stroke="#C2410C" strokeWidth="3" strokeLinecap="round" />
+          <line x1="54" y1="66" x2="68" y2="66" stroke="#C2410C" strokeWidth="3" strokeLinecap="round" />
+        </svg>
+      );
+    case 'X': // Xilofon
+      return (
+        <svg viewBox="0 0 120 120" className={common}>
+          <rect x="20" y="32" width="12" height="58" rx="4" fill="#EF4444" />
+          <rect x="37" y="36" width="12" height="50" rx="4" fill="#F97316" />
+          <rect x="54" y="40" width="12" height="42" rx="4" fill="#FACC15" />
+          <rect x="71" y="44" width="12" height="34" rx="4" fill="#22C55E" />
+          <rect x="88" y="48" width="12" height="26" rx="4" fill="#3B82F6" />
+        </svg>
+      );
+    case 'Y': // Yoyo
+      return (
+        <svg viewBox="0 0 120 120" className={common}>
+          <path d="M60 16 Q72 34 60 52" stroke="#64748B" strokeWidth="3" fill="none" />
+          <circle cx="60" cy="72" r="28" fill="#EF4444" stroke="#B91C1C" strokeWidth="4" />
+          <circle cx="60" cy="72" r="14" fill="#FDE047" />
+          <polygon points="60,62 63,69 70,69 64,74 66,81 60,77 54,81 56,74 50,69 57,69" fill="#EF4444" />
+        </svg>
+      );
+    case 'Z': // Zebra
+    default:
+      return (
+        <svg viewBox="0 0 120 120" className={common}>
+          <ellipse cx="60" cy="64" rx="30" ry="32" fill="#FFFFFF" stroke="#1E293B" strokeWidth="3" />
+          <path d="M36 50 L50 54 M34 64 L50 64 M84 50 L70 54 M86 64 L70 64" stroke="#1E293B" strokeWidth="5" strokeLinecap="round" />
+          <ellipse cx="60" cy="80" rx="18" ry="12" fill="#CBD5E1" />
+          <circle cx="48" cy="56" r="4" fill="#1E293B" />
+          <circle cx="72" cy="56" r="4" fill="#1E293B" />
+        </svg>
+      );
+  }
+}
+
+/**
+ * ============================================================================
+ * KOMPONEN ILUSTRASI UMPAN BALIK (GAMBAR IMGUR BENAR & SALAH + CADANGAN SVG)
+ * ============================================================================
+ */
+function FeedbackCharacter({ isCorrect }) {
+  const [imgError, setImgError] = useState(false);
+
+  const imgUrl = isCorrect
+    ? 'https://i.imgur.com/ryXSxCe.png'
+    : 'https://i.imgur.com/bXmRLU5.png';
+
+  if (!imgError) {
+    return (
+      <div className="relative w-44 h-44 sm:w-52 sm:h-52 mx-auto flex items-center justify-center">
+        <img
+          src={imgUrl}
+          alt={isCorrect ? 'Luar Biasa!' : 'Coba Lagi!'}
+          onError={() => setImgError(true)}
+          className={`w-full h-full object-contain drop-shadow-xl ${
+            isCorrect ? 'animate-bounce' : 'animate-pulse'
+          }`}
+        />
+      </div>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 160 160" className="w-36 h-36 mx-auto drop-shadow-lg">
+      {isCorrect ? (
+        <g>
+          <polygon points="24,28 28,38 38,38 30,44 33,54 24,48 15,54 18,44 10,38 20,38" fill="#FACC15" />
+          <polygon points="136,24 140,34 150,34 142,40 145,50 136,44 127,50 130,40 122,34 132,34" fill="#FACC15" />
+          <circle cx="80" cy="82" r="44" fill="#FDE68A" stroke="#F59E0B" strokeWidth="4" />
+          <path d="M36 74 C38 38, 122 38, 124 74 C108 54, 52 54, 36 74 Z" fill="#78350F" />
+          <path d="M58 76 Q65 68 72 76" stroke="#1E293B" strokeWidth="4" fill="none" strokeLinecap="round" />
+          <path d="M88 76 Q95 68 102 76" stroke="#1E293B" strokeWidth="4" fill="none" strokeLinecap="round" />
+          <path d="M62 94 Q80 116 98 94 Z" fill="#EF4444" />
+          <circle cx="52" cy="88" r="6" fill="#FCA5A5" opacity="0.7" />
+          <circle cx="108" cy="88" r="6" fill="#FCA5A5" opacity="0.7" />
+        </g>
+      ) : (
+        <g>
+          <circle cx="80" cy="84" r="44" fill="#FDE68A" stroke="#38BDF8" strokeWidth="4" />
+          <path d="M36 76 C38 40, 122 40, 124 76 C108 56, 52 56, 36 76 Z" fill="#78350F" />
+          <circle cx="65" cy="78" r="5" fill="#1E293B" />
+          <circle cx="95" cy="78" r="5" fill="#1E293B" />
+          <path d="M66 98 Q80 108 94 98" stroke="#1E293B" strokeWidth="4" fill="none" strokeLinecap="round" />
+          <circle cx="122" cy="46" r="14" fill="#E0F2FE" stroke="#0284C7" strokeWidth="3" />
+          <text x="122" y="52" textAnchor="middle" fill="#0284C7" fontSize="18" fontWeight="bold">?</text>
+        </g>
+      )}
+    </svg>
+  );
+}
+
+/**
+ * ============================================================================
+ * KOMPONEN UTAMA APLIKASI PETUCA
+ * ============================================================================
+ */
+export default function App() {
+  const [screen, setScreen] = useState('splash');
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [bgmEnabled, setBgmEnabled] = useState(true);
+  const [bgmVolume, setBgmVolume] = useState(0.25);
+  const [sfxEnabled, setSfxEnabled] = useState(true);
+  const [showAudioPanel, setShowAudioPanel] = useState(false);
+  const [showHelpModal, setShowHelpModal] = useState(false);
+
+  // Manajemen Nama Siswa Aktif & Riwayat Siswa
+  const [studentName, setStudentName] = useState(() => {
+    try {
+      return localStorage.getItem('petuca_active_student') || '';
+    } catch (e) {
+      return '';
+    }
+  });
+  const [studentHistory, setStudentHistory] = useState(() => {
+    try {
+      const saved = localStorage.getItem('petuca_student_list');
+      return saved ? JSON.parse(saved) : [];
+    } catch (e) {
+      return [];
+    }
+  });
+  const [showStudentModal, setShowStudentModal] = useState(false);
+  const [nameInput, setNameInput] = useState('');
+
+  const getStorageKeyForStudent = (name) => {
+    const clean = (name || 'default').trim().toLowerCase().replace(/\s+/g, '_');
+    return `petuca_progress_${clean}`;
+  };
+
+  // Progres nyata berbasis aktivitas siswa (disimpan per nama siswa di localStorage)
+  const [progress, setProgress] = useState(() => {
+    try {
+      const active = localStorage.getItem('petuca_active_student') || 'default';
+      const saved = localStorage.getItem(getStorageKeyForStudent(active));
+      if (saved) return JSON.parse(saved);
+    } catch (e) {
+      // Abaikan error storage
+    }
+    return {
+      correctCount: 0,
+      wrongCount: 0,
+      masteredLetters: [],
+      reviewLetters: [],
+      studiedLetters: [],
+    };
+  });
+
+  // Foto profil pengembang Suryani, S.Pd.,Gr.
+  const [devPhoto, setDevPhoto] = useState(() => {
+    try {
+      return localStorage.getItem('petuca_dev_photo_v1') || null;
+    } catch (e) {
+      return null;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(getStorageKeyForStudent(studentName), JSON.stringify(progress));
+    } catch (e) {
+      // Abaikan error storage
+    }
+  }, [progress, studentName]);
+
+  const applyStudentName = (rawName, shouldNavigateToMenu = false) => {
+    const trimmed = rawName.trim();
+    if (!trimmed) return;
+
+    audioEngine.playSfx('correct');
+    setStudentName(trimmed);
+    setNameInput(trimmed);
+
+    try {
+      localStorage.setItem('petuca_active_student', trimmed);
+      const updatedList = Array.from(new Set([trimmed, ...studentHistory])).slice(0, 12);
+      setStudentHistory(updatedList);
+      localStorage.setItem('petuca_student_list', JSON.stringify(updatedList));
+
+      const savedProgress = localStorage.getItem(getStorageKeyForStudent(trimmed));
+      if (savedProgress) {
+        setProgress(JSON.parse(savedProgress));
+      } else {
+        setProgress({
+          correctCount: 0,
+          wrongCount: 0,
+          masteredLetters: [],
+          reviewLetters: [],
+          studiedLetters: [],
+        });
+      }
+    } catch (e) {
+      // Abaikan error storage
+    }
+
+    setShowStudentModal(false);
+    speakText(`Halo ${trimmed}! Selamat datang di PETUCA, Petualang Huruf Ceria! Ayo pilih permainan.`);
+    if (shouldNavigateToMenu) {
+      setScreen('menu');
+    }
+  };
+
+  // Pantau perubahan status Fullscreen browser
+  useEffect(() => {
+    const handleFsChange = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+    document.addEventListener('fullscreenchange', handleFsChange);
+    return () => document.removeEventListener('fullscreenchange', handleFsChange);
+  }, []);
+
+  const toggleFullscreen = async () => {
+    audioEngine.playSfx('click');
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch (err) {
+      // Fallback jika iframe/perangkat membatasi Fullscreen API
+      setIsFullscreen((prev) => !prev);
+    }
+  };
+
+  // Fungsi Pengucapan Bahasa Indonesia (Web Speech API) dengan Auto-Ducking BGM
+  const speakText = useCallback((text) => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'id-ID';
+      utterance.rate = 0.88;
+      utterance.pitch = 1.1;
+
+      utterance.onstart = () => audioEngine.duckBgm(true);
+      utterance.onend = () => audioEngine.duckBgm(false);
+      utterance.onerror = () => audioEngine.duckBgm(false);
+
+      window.speechSynthesis.speak(utterance);
+    } catch (e) {
+      audioEngine.duckBgm(false);
+    }
+  }, []);
+
+  // Pencatat hasil jawaban nyata
+  const recordAttempt = useCallback((letter, isCorrect) => {
+    setProgress((prev) => {
+      const mastered = new Set(prev.masteredLetters);
+      const review = new Set(prev.reviewLetters);
+
+      if (isCorrect) {
+        mastered.add(letter);
+        review.delete(letter);
+      } else if (!mastered.has(letter)) {
+        review.add(letter);
+      }
+
+      return {
+        ...prev,
+        correctCount: prev.correctCount + (isCorrect ? 1 : 0),
+        wrongCount: prev.wrongCount + (isCorrect ? 0 : 1),
+        masteredLetters: Array.from(mastered).sort(),
+        reviewLetters: Array.from(review).sort(),
+      };
+    });
+  }, []);
+
+  const markLetterStudied = useCallback((letter) => {
+    setProgress((prev) => {
+      const studied = new Set(prev.studiedLetters);
+      studied.add(letter);
+      return { ...prev, studiedLetters: Array.from(studied).sort() };
+    });
+  }, []);
+
+  const resetAllProgress = () => {
+    audioEngine.playSfx('click');
+    setProgress({
+      correctCount: 0,
+      wrongCount: 0,
+      masteredLetters: [],
+      reviewLetters: [],
+      studiedLetters: [],
+    });
+  };
+
+  const navigateTo = (targetScreen) => {
+    audioEngine.playSfx('navigate');
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      audioEngine.duckBgm(false);
+    }
+    setScreen(targetScreen);
+  };
+
+  const handleStartApp = () => {
+    audioEngine.initContext();
+    audioEngine.playSfx('correct');
+    if (bgmEnabled) {
+      audioEngine.startBgm();
+    }
+    if (!studentName.trim()) {
+      setNameInput('');
+      setShowStudentModal(true);
+      speakText('Halo! Siapa namamu? Tulis nama siswa dulu ya!');
+    } else {
+      speakText(`Selamat datang kembali ${studentName} di PETUCA! Ayo pilih permainan.`);
+      setScreen('menu');
+    }
+  };
+
+  return (
+    <div className="min-h-screen w-full bg-gradient-to-b from-sky-300 via-sky-100 to-emerald-100 text-slate-800 flex flex-col justify-between overflow-x-hidden select-none relative">
+      {/* Gaya CSS Animasi Ramah Anak & Tipografi Jelas */}
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap');
+        body { font-family: 'Nunito', sans-serif; }
+        .font-display { font-family: 'Fredoka', sans-serif; }
+        @keyframes floatSlow {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-8px); }
+        }
+        @keyframes popIn {
+          0% { transform: scale(0.85); opacity: 0; }
+          100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-float { animation: floatSlow 3.5s ease-in-out infinite; }
+        .animate-pop { animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+      `}</style>
+
+      {/* ====================================================================
+          BILAH NAVIGASI ATAS (SLIM HEADER DI HALAMAN PEMBUKA, LENGKAP DI MENU)
+         ==================================================================== */}
+      <header
+        className={`w-full px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2 z-30 ${
+          screen === 'splash'
+            ? 'bg-transparent pointer-events-none'
+            : 'bg-white/85 backdrop-blur-md border-b-4 border-sky-200 shadow-sm'
+        }`}
+      >
+        {/* Tombol Kiri: Beranda & Menu Utama */}
+        <div className="flex items-center gap-2 pointer-events-auto">
+          {screen !== 'splash' && (
+            <>
+              <button
+                onClick={() => navigateTo('splash')}
+                title="Halaman Pembuka"
+                className="p-2.5 sm:px-3.5 sm:py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-500 active:scale-95 text-white font-extrabold flex items-center gap-1.5 shadow-md border-b-4 border-amber-600 transition cursor-pointer"
+              >
+                <Home className="w-5 h-5 sm:w-6 sm:h-6" />
+                <span className="hidden md:inline text-sm">Beranda</span>
+              </button>
+
+              {screen !== 'menu' && (
+                <button
+                  onClick={() => navigateTo('menu')}
+                  className="p-2.5 sm:px-4 sm:py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-600 active:scale-95 text-white font-extrabold flex items-center gap-1.5 shadow-md border-b-4 border-sky-700 transition cursor-pointer"
+                >
+                  <ArrowLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+                  <span className="text-sm sm:text-base">Menu Utama</span>
+                </button>
+              )}
+            </>
+          )}
+        </div>
+
+        {/* Tengah: Nama Aplikasi Saat Bermain */}
+        {screen !== 'splash' && (
+          <div className="hidden sm:flex items-center gap-2">
+            <span className="font-display text-2xl font-bold tracking-wide text-sky-700">
+              PETUCA
+            </span>
+            <span className="px-3 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold border border-amber-300">
+              Petualang Huruf Ceria
+            </span>
+          </div>
+        )}
+
+        {/* Indikator Bintang & Tombol Utilitas Kanan Atas */}
+        <div className="flex items-center gap-2 sm:gap-3 pointer-events-auto">
+          {screen !== 'splash' && (
+            <button
+              onClick={() => {
+                audioEngine.playSfx('click');
+                setNameInput(studentName);
+                setShowStudentModal(true);
+              }}
+              title="Ganti Nama Siswa"
+              className="px-3 py-2 rounded-2xl bg-sky-100 border-2 border-sky-400 flex items-center gap-1.5 shadow-sm hover:bg-sky-200 transition cursor-pointer max-w-[140px] sm:max-w-[200px]"
+            >
+              <Smile className="w-5 h-5 sm:w-6 sm:h-6 text-sky-600 shrink-0" />
+              <span className="font-extrabold text-sky-900 text-sm sm:text-base truncate">
+                {studentName || 'Nama Siswa'}
+              </span>
+              <Edit3 className="w-3.5 h-3.5 text-sky-600 shrink-0 hidden sm:inline" />
+            </button>
+          )}
+
+          {screen !== 'splash' && (
+            <button
+              onClick={() => navigateTo('game5')}
+              title="Lihat Bintang & Progres"
+              className="px-3 py-2 rounded-2xl bg-yellow-100 border-2 border-yellow-400 flex items-center gap-1.5 shadow-sm hover:bg-yellow-200 transition cursor-pointer"
+            >
+              <Star className="w-5 h-5 sm:w-6 sm:h-6 text-yellow-500 fill-yellow-400" />
+              <span className="font-display font-bold text-yellow-800 text-base sm:text-lg">
+                {progress.correctCount}
+              </span>
+            </button>
+          )}
+
+          {screen !== 'splash' && (
+            <button
+              onClick={() => {
+                audioEngine.playSfx('click');
+                setShowHelpModal(true);
+              }}
+              title="Petunjuk Permainan"
+              className="p-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white shadow-md border-b-4 border-emerald-700 transition cursor-pointer"
+            >
+              <HelpCircle className="w-5 h-5 sm:w-6 sm:h-6" />
+            </button>
+          )}
+
+          {screen !== 'splash' && (
+            <button
+              onClick={() => {
+                audioEngine.playSfx('click');
+                setShowAudioPanel((prev) => !prev);
+              }}
+              title="Pengaturan Audio"
+              className="p-2.5 rounded-2xl bg-violet-500 hover:bg-violet-600 active:scale-95 text-white shadow-md border-b-4 border-violet-700 transition cursor-pointer"
+            >
+              {bgmEnabled ? <Volume2 className="w-5 h-5 sm:w-6 sm:h-6" /> : <VolumeX className="w-5 h-5 sm:w-6 sm:h-6" />}
+            </button>
+          )}
+
+          {/* Tombol FULL SCREEN Wajib di Pojok Kanan Atas */}
+          <button
+            onClick={toggleFullscreen}
+            title={isFullscreen ? 'Keluar Layar Penuh' : 'Layar Penuh'}
+            className="p-2.5 sm:px-3.5 sm:py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 active:scale-95 text-white font-extrabold flex items-center gap-1.5 shadow-md border-b-4 border-rose-700 transition cursor-pointer"
+          >
+            {isFullscreen ? <Minimize className="w-5 h-5 sm:w-6 sm:h-6" /> : <Maximize className="w-5 h-5 sm:w-6 sm:h-6" />}
+            <span className="hidden lg:inline text-sm">
+              {isFullscreen ? 'Keluar Full Screen' : 'Full Screen'}
+            </span>
+          </button>
+        </div>
+      </header>
+
+      {/* Panel Pengaturan Audio Dropdown */}
+      {showAudioPanel && (
+        <div className="fixed top-20 right-4 z-50 w-72 sm:w-80 bg-white rounded-3xl p-5 border-4 border-violet-300 shadow-2xl animate-pop">
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="font-display text-xl font-bold text-violet-700 flex items-center gap-2">
+              <Settings className="w-5 h-5" /> Pengaturan Audio
+            </h3>
+            <button
+              onClick={() => setShowAudioPanel(false)}
+              className="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          <div className="space-y-4">
+            <div className="flex items-center justify-between bg-violet-50 p-3 rounded-2xl">
+              <span className="font-bold text-slate-700 flex items-center gap-2">
+                <Music className="w-5 h-5 text-violet-600" /> Musik Latar
+              </span>
+              <button
+                onClick={() => {
+                  const next = !bgmEnabled;
+                  setBgmEnabled(next);
+                  if (next) audioEngine.startBgm();
+                  else audioEngine.stopBgm();
+                }}
+                className={`px-4 py-1.5 rounded-xl font-extrabold text-white transition ${
+                  bgmEnabled ? 'bg-emerald-500' : 'bg-slate-400'
+                }`}
+              >
+                {bgmEnabled ? 'NYALA' : 'MATI'}
+              </button>
+            </div>
+
+            <div className="bg-violet-50 p-3 rounded-2xl">
+              <div className="flex justify-between text-sm font-bold text-slate-700 mb-1">
+                <span>Volume Musik</span>
+                <span>{Math.round(bgmVolume * 100)}%</span>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max="0.6"
+                step="0.05"
+                value={bgmVolume}
+                onChange={(e) => {
+                  const val = parseFloat(e.target.value);
+                  setBgmVolume(val);
+                  audioEngine.setBgmVolume(val);
+                }}
+                className="w-full accent-violet-600 h-3 rounded-lg cursor-pointer"
+              />
+            </div>
+
+            <div className="flex items-center justify-between bg-violet-50 p-3 rounded-2xl">
+              <span className="font-bold text-slate-700 flex items-center gap-2">
+                <Speaker className="w-5 h-5 text-violet-600" /> Efek Suara
+              </span>
+              <button
+                onClick={() => {
+                  const next = !sfxEnabled;
+                  setSfxEnabled(next);
+                  audioEngine.sfxEnabled = next;
+                }}
+                className={`px-4 py-1.5 rounded-xl font-extrabold text-white transition ${
+                  sfxEnabled ? 'bg-emerald-500' : 'bg-slate-400'
+                }`}
+              >
+                {sfxEnabled ? 'NYALA' : 'MATI'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ====================================================================
+          AREA KONTEN UTAMA BERDASARKAN HALAMAN AKTIF (LANDSCAPE WIDESCREEN)
+         ==================================================================== */}
+      {screen === 'splash' ? (
+        <SplashScreen
+          onStart={handleStartApp}
+          studentName={studentName}
+          onOpenStudentModal={() => {
+            audioEngine.playSfx('click');
+            setNameInput(studentName);
+            setShowStudentModal(true);
+          }}
+        />
+      ) : (
+        <main className="flex-1 flex flex-col items-center justify-center p-2 sm:p-4 max-w-7xl w-full mx-auto">
+          {screen === 'menu' && (
+            <MainMenu
+              onSelectScreen={navigateTo}
+              progress={progress}
+              speakText={speakText}
+              studentName={studentName}
+              onEditStudent={() => {
+                audioEngine.playSfx('click');
+                setNameInput(studentName);
+                setShowStudentModal(true);
+              }}
+            />
+          )}
+
+          {screen === 'game1' && (
+            <Game1KenaliHuruf
+              onBack={() => navigateTo('menu')}
+              speakText={speakText}
+              onStudied={markLetterStudied}
+              studiedLetters={progress.studiedLetters}
+            />
+          )}
+
+          {screen === 'game2' && (
+            <Game2DengarkanPilih
+              onBack={() => navigateTo('menu')}
+              speakText={speakText}
+              onResult={recordAttempt}
+              onFinish={() => navigateTo('game5')}
+            />
+          )}
+
+          {screen === 'game3' && (
+            <Game3PasangkanHuruf
+              onBack={() => navigateTo('menu')}
+              speakText={speakText}
+              onResult={recordAttempt}
+              onFinish={() => navigateTo('game5')}
+            />
+          )}
+
+          {screen === 'game4' && (
+            <Game4CariHurufAwal
+              onBack={() => navigateTo('menu')}
+              speakText={speakText}
+              onResult={recordAttempt}
+              onFinish={() => navigateTo('game5')}
+            />
+          )}
+
+          {screen === 'game5' && (
+            <Game5BintangUlangi
+              progress={progress}
+              studentName={studentName}
+              onBack={() => navigateTo('menu')}
+              onLearnAgain={() => navigateTo('game1')}
+              onPlayQuiz={() => navigateTo('game2')}
+              onReset={resetAllProgress}
+              speakText={speakText}
+            />
+          )}
+
+          {screen === 'developer' && (
+            <DeveloperScreen
+              onBack={() => navigateTo('menu')}
+              photo={devPhoto}
+              onUpdatePhoto={(newPhoto) => {
+                setDevPhoto(newPhoto);
+                try {
+                  if (newPhoto) localStorage.setItem('petuca_dev_photo_v1', newPhoto);
+                  else localStorage.removeItem('petuca_dev_photo_v1');
+                } catch (e) {
+                  // Abaikan error storage
+                }
+              }}
+            />
+          )}
+        </main>
+      )}
+
+      {/* ====================================================================
+          FOOTER SEDERHANA DI HALAMAN MENU UTAMA
+         ==================================================================== */}
+      {screen === 'menu' && (
+        <footer className="w-full py-3 px-4 flex flex-wrap items-center justify-center gap-3 bg-white/70 border-t-2 border-sky-200">
+          <button
+            onClick={() => navigateTo('splash')}
+            className="px-4 py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-extrabold text-sm flex items-center gap-1.5 border-2 border-amber-300 transition cursor-pointer"
+          >
+            <Home className="w-4 h-4" /> Beranda Awal
+          </button>
+
+          <button
+            onClick={() => {
+              audioEngine.playSfx('click');
+              setShowHelpModal(true);
+            }}
+            className="px-4 py-2 rounded-2xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold text-sm flex items-center gap-1.5 border-2 border-emerald-300 transition cursor-pointer"
+          >
+            <HelpCircle className="w-4 h-4" /> Petunjuk Permainan
+          </button>
+
+          <button
+            onClick={() => navigateTo('developer')}
+            className="px-4 py-2 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-800 font-extrabold text-sm flex items-center gap-1.5 border-2 border-sky-300 transition cursor-pointer"
+          >
+            <User className="w-4 h-4" /> Menu Pengembang
+          </button>
+        </footer>
+      )}
+
+      {/* ====================================================================
+          MODAL PETUNJUK CARA BERMAIN
+         ==================================================================== */}
+      {showHelpModal && (
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-lg w-full p-6 border-4 border-sky-400 shadow-2xl animate-pop">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-sky-700 flex items-center gap-2">
+                <HelpCircle className="w-8 h-8 text-emerald-500" /> Petunjuk Bermain
+              </h2>
+              <button
+                onClick={() => setShowHelpModal(false)}
+                className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            <div className="space-y-3 text-base sm:text-lg text-slate-700 font-semibold">
+              <div className="p-3 rounded-2xl bg-rose-50 border-2 border-rose-200">
+                <span className="font-extrabold text-rose-600">1. Kenali Huruf:</span> Tekan huruf atau tombol speaker untuk mendengar nama huruf A–Z dan gambar bendanya.
+              </div>
+              <div className="p-3 rounded-2xl bg-sky-50 border-2 border-sky-200">
+                <span className="font-extrabold text-sky-600">2. Dengarkan &amp; Pilih:</span> Dengarkan suara huruf lalu sentuh huruf yang sesuai.
+              </div>
+              <div className="p-3 rounded-2xl bg-amber-50 border-2 border-amber-200">
+                <span className="font-extrabold text-amber-600">3. Pasangkan Huruf:</span> Geser atau ketuk pecahan telur huruf besar dan kecil lalu tekan <b>CEK JAWABAN</b>.
+              </div>
+              <div className="p-3 rounded-2xl bg-emerald-50 border-2 border-emerald-200">
+                <span className="font-extrabold text-emerald-600">4. Cari Huruf Awal:</span> Lihat gambar benda, lalu pilih huruf pertama namanya.
+              </div>
+              <div className="p-3 rounded-2xl bg-purple-50 border-2 border-purple-200">
+                <span className="font-extrabold text-purple-600">5. Bintang &amp; Ulangi:</span> Lihat koleksi bintang dan huruf yang sudah kamu kuasai.
+              </div>
+            </div>
+
+            <button
+              onClick={() => setShowHelpModal(false)}
+              className="mt-5 w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-lg shadow-md border-b-4 border-emerald-700"
+            >
+              Saya Mengerti!
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* ====================================================================
+          MODAL INPUT & PILIH NAMA SISWA
+         ==================================================================== */}
+      {showStudentModal && (
+        <div className="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-[2.5rem] max-w-md w-full p-6 sm:p-8 border-4 border-sky-400 shadow-2xl animate-pop">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-2.5">
+                <div className="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center">
+                  <Smile className="w-7 h-7" />
+                </div>
+                <div>
+                  <h2 className="font-display text-2xl font-bold text-sky-800">
+                    Menu Nama Siswa
+                  </h2>
+                  <p className="text-xs font-bold text-slate-500">
+                    Skor &amp; bintang tersimpan sesuai nama siswa
+                  </p>
+                </div>
+              </div>
+              {studentName && (
+                <button
+                  onClick={() => setShowStudentModal(false)}
+                  className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+              )}
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                applyStudentName(nameInput, screen === 'splash');
+              }}
+              className="space-y-4"
+            >
+              <div>
+                <label className="block text-base font-extrabold text-slate-700 mb-2">
+                  Ketik Nama Lengkap / Panggilan Siswa:
+                </label>
+                <input
+                  type="text"
+                  autoFocus
+                  maxLength={30}
+                  value={nameInput}
+                  onChange={(e) => setNameInput(e.target.value)}
+                  placeholder="Contoh: Budi Santoso"
+                  className="w-full px-5 py-4 rounded-2xl bg-sky-50 border-2 border-sky-300 focus:border-sky-500 focus:outline-none font-display text-xl sm:text-2xl font-bold text-slate-800 placeholder:text-slate-400"
+                />
+              </div>
+
+              {studentHistory.length > 0 && (
+                <div>
+                  <p className="text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                    <Users className="w-4 h-4" /> Pilih Cepat Siswa Sebelumnya:
+                  </p>
+                  <div className="flex flex-wrap gap-2 max-h-28 overflow-y-auto p-1">
+                    {studentHistory.map((item) => (
+                      <button
+                        type="button"
+                        key={item}
+                        onClick={() => applyStudentName(item, screen === 'splash')}
+                        className={`px-3.5 py-1.5 rounded-xl font-bold text-sm border-2 transition cursor-pointer ${
+                          studentName === item
+                            ? 'bg-emerald-500 text-white border-emerald-600'
+                            : 'bg-amber-50 hover:bg-amber-100 text-amber-900 border-amber-300'
+                        }`}
+                      >
+                        {item}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={!nameInput.trim()}
+                className={`w-full py-4 rounded-2xl font-display font-bold text-xl shadow-lg border-b-4 flex items-center justify-center gap-2 transition ${
+                  nameInput.trim()
+                    ? 'bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white border-emerald-700 cursor-pointer'
+                    : 'bg-slate-200 text-slate-400 border-slate-300 cursor-not-allowed'
+                }`}
+              >
+                <CheckCircle2 className="w-6 h-6" />
+                <span>SIMPAN &amp; MULAI BERMAIN</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * ============================================================================
+ * 2. HALAMAN MENU UTAMA (TATA LETAK LANDSCAPE MELEBAR)
+ * ============================================================================
+ */
+function MainMenu({ onSelectScreen, progress, speakText, studentName, onEditStudent }) {
+  const games = [
+    {
+      id: 'game1',
+      title: 'KENALI HURUF',
+      subtitle: 'Belajar huruf A–Z & suara',
+      icon: BookOpen,
+      bg: 'from-rose-400 to-red-500',
+      border: 'border-rose-700',
+      badge: `${progress.studiedLetters.length}/26 Huruf`,
+    },
+    {
+      id: 'game2',
+      title: 'DENGARKAN DAN PILIH',
+      subtitle: 'Tebak huruf dari suaranya',
+      icon: Ear,
+      bg: 'from-sky-400 to-blue-600',
+      border: 'border-blue-800',
+      badge: 'Latih Menyimak',
+    },
+    {
+      id: 'game3',
+      title: 'PASANGKAN HURUF',
+      subtitle: 'Pasangkan telur huruf besar & kecil',
+      icon: Puzzle,
+      bg: 'from-amber-400 to-orange-500',
+      border: 'border-orange-700',
+      badge: '3 Tingkat Seru',
+    },
+    {
+      id: 'game4',
+      title: 'CARI HURUF AWAL',
+      subtitle: 'Tebak huruf awal gambar benda',
+      icon: Search,
+      bg: 'from-emerald-400 to-green-600',
+      border: 'border-green-800',
+      badge: 'Tebak Gambar',
+    },
+    {
+      id: 'game5',
+      title: 'BINTANG DAN ULANGI',
+      subtitle: 'Lihat bintang & piala hasil belajar',
+      icon: Trophy,
+      bg: 'from-violet-500 to-purple-600',
+      border: 'border-purple-800',
+      badge: `${progress.correctCount} Bintang`,
+    },
+  ];
+
+  return (
+    <div className="w-full max-w-7xl animate-pop">
+      <div className="bg-white/95 rounded-[2rem] p-4 sm:p-6 border-4 border-sky-300 shadow-xl mb-4 flex flex-col md:flex-row items-center justify-between gap-3">
+        <div className="text-center md:text-left">
+          <h1 className="font-display text-2xl sm:text-4xl font-bold text-sky-700">
+            {studentName ? `Halo ${studentName}, Ayo Berpetualang!` : 'Ayo Berpetualang Mengenal Huruf!'}
+          </h1>
+          <p className="text-slate-600 font-bold text-sm sm:text-base mt-0.5">
+            Pilih salah satu permainan ceria di bawah ini untuk mulai belajar
+          </p>
+        </div>
+
+        <button
+          onClick={onEditStudent}
+          className="px-4 py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold text-sm border-2 border-amber-300 flex items-center gap-2 transition cursor-pointer shrink-0"
+        >
+          <Smile className="w-5 h-5 text-amber-600" />
+          <span>Siswa Aktif: <b>{studentName || 'Belum Diisi'}</b></span>
+          <Edit3 className="w-4 h-4 text-amber-700" />
+        </button>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        {games.map((g, idx) => {
+          const IconComponent = g.icon;
+          return (
+            <button
+              key={g.id}
+              onClick={() => onSelectScreen(g.id)}
+              className={`group relative rounded-[2rem] p-5 bg-gradient-to-br ${g.bg} text-white text-left shadow-xl border-b-8 ${g.border} hover:-translate-y-1.5 active:translate-y-0 transition-all duration-200 flex flex-col justify-between min-h-[210px] cursor-pointer`}
+            >
+              <div className="flex items-start justify-between w-full">
+                <div className="w-14 h-14 rounded-2xl bg-white/25 backdrop-blur-sm flex items-center justify-center shadow-inner group-hover:scale-110 transition">
+                  <IconComponent className="w-8 h-8 text-white" />
+                </div>
+                <span className="px-2.5 py-1 rounded-full bg-black/20 text-xs font-extrabold tracking-wide">
+                  {g.badge}
+                </span>
+              </div>
+
+              <div className="mt-4">
+                <div className="text-xs font-extrabold uppercase tracking-wider text-white/85">
+                  Permainan {idx + 1}
+                </div>
+                <h2 className="font-display text-xl sm:text-2xl font-bold leading-tight mt-0.5">
+                  {g.title}
+                </h2>
+                <p className="text-white/90 font-semibold text-xs sm:text-sm mt-1">
+                  {g.subtitle}
+                </p>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * ============================================================================
+ * 3. PERMAINAN 1: KENALI HURUF (MATERI LENGKAP A - Z DALAM LAYOUT LANDSCAPE)
+ * ============================================================================
+ */
+function Game1KenaliHuruf({ onBack, speakText, onStudied, studiedLetters }) {
+  const [index, setIndex] = useState(0);
+  const current = ALPHABET_DATA[index];
+
+  useEffect(() => {
+    onStudied(current.letter);
+    speakText(`Huruf ${current.letter}. ${current.letter} untuk ${current.word}.`);
+  }, [index, current, onStudied, speakText]);
+
+  const handlePrev = () => {
+    audioEngine.playSfx('click');
+    setIndex((prev) => (prev === 0 ? ALPHABET_DATA.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    audioEngine.playSfx('click');
+    setIndex((prev) => (prev === ALPHABET_DATA.length - 1 ? 0 : prev + 1));
+  };
+
+  return (
+    <div className="w-full max-w-6xl animate-pop">
+      <div className="bg-white/95 rounded-[2rem] p-4 sm:p-6 border-4 border-sky-300 shadow-2xl">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span className="px-4 py-1 rounded-full bg-rose-100 text-rose-700 font-extrabold text-sm sm:text-base border-2 border-rose-300">
+            Permainan 1: Kenali Huruf ({index + 1} / 26)
+          </span>
+          <span className="text-sm font-extrabold text-slate-600">
+            Dipelajari: {studiedLetters.length} / 26 Huruf
+          </span>
+        </div>
+
+        {/* Tata Letak Landscape 2 Kolom: Kiri Huruf Kapital & Kecil, Kanan Gambar Benda & Audio */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-stretch my-2">
+          <div className="md:col-span-6 grid grid-cols-2 gap-3 sm:gap-4">
+            <button
+              onClick={() => {
+                audioEngine.playSfx('click');
+                speakText(`Huruf kapital ${current.letter}`);
+              }}
+              className={`rounded-3xl p-4 sm:p-6 bg-gradient-to-br ${current.color} text-white shadow-lg border-b-8 border-black/20 hover:scale-[1.02] active:scale-95 transition flex flex-col items-center justify-center cursor-pointer`}
+            >
+              <span className="text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-black/20 px-3 py-1 rounded-full mb-1">
+                Huruf Kapital
+              </span>
+              <span className="font-display text-7xl sm:text-8xl lg:text-9xl font-bold leading-none drop-shadow">
+                {current.letter}
+              </span>
+            </button>
+
+            <button
+              onClick={() => {
+                audioEngine.playSfx('click');
+                speakText(`Huruf kecil ${current.letter}`);
+              }}
+              className={`rounded-3xl p-4 sm:p-6 ${current.bg} border-4 ${current.border} ${current.text} shadow-lg hover:scale-[1.02] active:scale-95 transition flex flex-col items-center justify-center cursor-pointer`}
+            >
+              <span className="text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-white/80 px-3 py-1 rounded-full mb-1">
+                Huruf Kecil
+              </span>
+              <span className="font-display text-7xl sm:text-8xl lg:text-9xl font-bold leading-none">
+                {current.lower}
+              </span>
+            </button>
+          </div>
+
+          <div
+            onClick={() => {
+              audioEngine.playSfx('click');
+              speakText(`${current.letter} untuk ${current.word}`);
+            }}
+            className={`md:col-span-6 rounded-3xl p-4 sm:p-6 ${current.bg} border-4 ${current.border} flex flex-col items-center justify-between text-center cursor-pointer hover:scale-[1.01] transition shadow-inner`}
+          >
+            <ItemIllustration letter={current.letter} className="w-32 h-32 sm:w-40 sm:h-40" />
+
+            <div className="my-2">
+              <div className="font-display text-2xl sm:text-4xl font-bold text-slate-800">
+                <span className={current.text}>{current.letter}</span> untuk{' '}
+                <span className={current.text}>{current.word}</span>
+              </div>
+              <p className="text-xs sm:text-sm font-bold text-slate-600">
+                Sentuh gambar atau tombol speaker untuk mendengar suara
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5 w-full">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  audioEngine.playSfx('click');
+                  speakText(`Huruf ${current.letter}`);
+                }}
+                className="py-2.5 px-3 rounded-2xl bg-sky-500 hover:bg-sky-600 active:scale-95 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-1.5 shadow-md border-b-4 border-sky-700 cursor-pointer"
+              >
+                <Volume2 className="w-5 h-5" /> Nama Huruf
+              </button>
+
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  audioEngine.playSfx('click');
+                  speakText(`Huruf ${current.letter}. ${current.letter} untuk ${current.word}.`);
+                }}
+                className="py-2.5 px-3 rounded-2xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-1.5 shadow-md border-b-4 border-amber-700 cursor-pointer"
+              >
+                <Speaker className="w-5 h-5" /> Contoh Kata
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap justify-center gap-1 my-3 p-2 bg-slate-100 rounded-2xl">
+          {ALPHABET_DATA.map((item, idx) => (
+            <button
+              key={item.letter}
+              onClick={() => {
+                audioEngine.playSfx('click');
+                setIndex(idx);
+              }}
+              className={`w-8 h-8 sm:w-9 sm:h-9 rounded-xl font-display font-bold text-sm sm:text-base transition cursor-pointer ${
+                idx === index
+                  ? 'bg-rose-500 text-white scale-110 shadow'
+                  : studiedLetters.includes(item.letter)
+                  ? 'bg-emerald-200 text-emerald-900 hover:bg-emerald-300'
+                  : 'bg-white text-slate-700 hover:bg-sky-100'
+              }`}
+            >
+              {item.letter}
+            </button>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-3 gap-3 mt-3">
+          <button
+            onClick={handlePrev}
+            className="py-3 px-4 rounded-2xl bg-violet-500 hover:bg-violet-600 active:scale-95 text-white font-extrabold text-sm sm:text-lg flex items-center justify-center gap-1.5 shadow-md border-b-4 border-violet-700 cursor-pointer"
+          >
+            <ArrowLeft className="w-5 h-5" /> SEBELUMNYA
+          </button>
+
+          <button
+            onClick={onBack}
+            className="py-3 px-4 rounded-2xl bg-slate-600 hover:bg-slate-700 active:scale-95 text-white font-extrabold text-sm sm:text-lg flex items-center justify-center gap-1.5 shadow-md border-b-4 border-slate-800 cursor-pointer"
+          >
+            <Home className="w-5 h-5" /> MENU UTAMA
+          </button>
+
+          <button
+            onClick={handleNext}
+            className="py-3 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-extrabold text-sm sm:text-lg flex items-center justify-center gap-1.5 shadow-md border-b-4 border-emerald-700 cursor-pointer"
+          >
+            SELANJUTNYA <ArrowRight className="w-5 h-5" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * ============================================================================
+ * 4. PERMAINAN 2: DENGARKAN DAN PILIH (LANDSCAPE 2-KOLOM)
+ * ============================================================================
+ */
+function Game2DengarkanPilih({ onBack, speakText, onResult, onFinish }) {
+  const TOTAL_QUESTIONS = 8;
+  const [questionNum, setQuestionNum] = useState(1);
+  const [target, setTarget] = useState(null);
+  const [options, setOptions] = useState([]);
+  const [feedback, setFeedback] = useState(null);
+  const [sessionScore, setSessionScore] = useState(0);
+  const [completed, setCompleted] = useState(false);
+
+  const generateQuestion = useCallback(() => {
+    const shuffled = [...ALPHABET_DATA].sort(() => Math.random() - 0.5);
+    const chosenTarget = shuffled[0];
+    const distractors = shuffled.slice(1, 4);
+    const allChoices = [chosenTarget, ...distractors].sort(() => Math.random() - 0.5);
+
+    setTarget(chosenTarget);
+    setOptions(allChoices);
+    setFeedback(null);
+    setTimeout(() => {
+      speakText(`Dengarkan baik-baik. Pilih huruf ${chosenTarget.letter}`);
+    }, 200);
+  }, [speakText]);
+
+  useEffect(() => {
+    generateQuestion();
+  }, [generateQuestion]);
+
+  const handleChoice = (choice) => {
+    if (!target || feedback === 'correct') return;
+
+    if (choice.letter === target.letter) {
+      audioEngine.playSfx('correct');
+      setFeedback('correct');
+      setSessionScore((s) => s + 1);
+      onResult(target.letter, true);
+      speakText('Luar biasa!');
+    } else {
+      audioEngine.playSfx('wrong');
+      setFeedback('wrong');
+      onResult(target.letter, false);
+      speakText(`Coba lagi! Dengarkan sekali lagi: Huruf ${target.letter}`);
+    }
+  };
+
+  const handleNext = () => {
+    audioEngine.playSfx('click');
+    if (questionNum >= TOTAL_QUESTIONS) {
+      setCompleted(true);
+      speakText('Selamat! Kamu menyelesaikan permainan Dengarkan dan Pilih!');
+    } else {
+      setQuestionNum((q) => q + 1);
+      generateQuestion();
+    }
+  };
+
+  if (completed) {
+    return (
+      <SessionSummaryCard
+        title="Dengarkan & Pilih Selesai!"
+        score={sessionScore}
+        total={TOTAL_QUESTIONS}
+        onReplay={() => {
+          setQuestionNum(1);
+          setSessionScore(0);
+          setCompleted(false);
+          generateQuestion();
+        }}
+        onViewStars={onFinish}
+        onMenu={onBack}
+      />
+    );
+  }
+
+  return (
+    <div className="w-full max-w-6xl animate-pop">
+      <div className="bg-white/95 rounded-[2rem] p-4 sm:p-6 border-4 border-sky-300 shadow-2xl">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span className="px-4 py-1 rounded-full bg-sky-100 text-sky-800 font-extrabold text-sm sm:text-base border-2 border-sky-300">
+            Permainan 2: Dengarkan &amp; Pilih • Soal {questionNum} / {TOTAL_QUESTIONS}
+          </span>
+          <div className="flex items-center gap-1.5 font-extrabold text-amber-600">
+            <Star className="w-5 h-5 fill-amber-400 text-amber-500" /> Skor Sesi: {sessionScore}
+          </div>
+        </div>
+
+        <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-4">
+          <div
+            className="h-full bg-sky-500 transition-all duration-300"
+            style={{ width: `${(questionNum / TOTAL_QUESTIONS) * 100}%` }}
+          />
+        </div>
+
+        {/* Tata Letak Landscape 2 Kolom: Kiri Speaker Audio, Kanan 4 Pilihan Huruf */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center my-2">
+          <div className="md:col-span-5 bg-sky-50 rounded-3xl p-5 border-2 border-sky-200 flex flex-col items-center justify-center text-center">
+            <p className="text-lg sm:text-xl font-extrabold text-slate-700 mb-4">
+              Dengarkan suara lalu pilih huruf yang sesuai!
+            </p>
+            <button
+              onClick={() => {
+                audioEngine.playSfx('click');
+                if (target) speakText(`Huruf ${target.letter}`);
+              }}
+              className="px-7 py-5 rounded-3xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 active:scale-95 text-white font-extrabold text-xl flex items-center gap-3 shadow-xl border-b-4 border-blue-800 cursor-pointer"
+            >
+              <Volume2 className="w-9 h-9 animate-pulse" />
+              <span>ULANGI AUDIO</span>
+            </button>
+            {target && (
+              <p className="mt-3 text-xs sm:text-sm font-bold text-sky-700">
+                Petunjuk visual: Awal kata <b>&ldquo;{target.word}&rdquo;</b>
+              </p>
+            )}
+          </div>
+
+          <div className="md:col-span-7 grid grid-cols-2 gap-4">
+            {options.map((opt) => (
+              <button
+                key={opt.letter}
+                onClick={() => handleChoice(opt)}
+                className={`py-8 sm:py-10 rounded-3xl bg-gradient-to-br ${opt.color} text-white font-display text-6xl sm:text-7xl font-bold shadow-xl border-b-8 border-black/20 hover:scale-105 active:scale-95 transition cursor-pointer`}
+              >
+                {opt.letter}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {feedback && (
+          <FeedbackOverlay
+            type={feedback}
+            onContinue={handleNext}
+            onRetry={() => {
+              setFeedback(null);
+              if (target) speakText(`Huruf ${target.letter}`);
+            }}
+          />
+        )}
+
+        <div className="flex justify-center mt-4 pt-3 border-t-2 border-slate-100">
+          <button
+            onClick={onBack}
+            className="px-6 py-2.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold flex items-center gap-2 cursor-pointer"
+          >
+            <Home className="w-5 h-5" /> Kembali ke Menu
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * ============================================================================
+ * 5. PERMAINAN 3: PASANGKAN HURUF (TELUR RETAK HURUF KAPITAL & KECIL - LANDSCAPE)
+ * ============================================================================
+ */
+function CrackedEggShell({ variant = 'top', letter, colorClass = 'from-amber-200 to-amber-300', status = 'default' }) {
+  const borderStroke =
+    status === 'correct'
+      ? '#16A34A'
+      : status === 'wrong'
+      ? '#EA580C'
+      : status === 'matched'
+      ? '#0284C7'
+      : '#D97706';
+
+  return (
+    <div className="relative w-28 h-24 sm:w-32 sm:h-28 flex items-center justify-center select-none">
+      {variant === 'top' ? (
+        <svg viewBox="0 0 140 115" className="w-full h-full drop-shadow-md">
+          <defs>
+            <linearGradient id={`eggTop-${letter}-${status}`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={status === 'correct' ? '#DCFCE7' : status === 'wrong' ? '#FFEDD5' : '#FEF3C7'} />
+              <stop offset="100%" stopColor={status === 'correct' ? '#86EFAC' : status === 'wrong' ? '#FDBA74' : '#FDE68A'} />
+            </linearGradient>
+          </defs>
+          <path
+            d="M14 95 C14 38, 42 8, 70 8 C98 8, 126 38, 126 95 L108 82 L90 98 L70 80 L50 98 L32 82 Z"
+            fill={`url(#eggTop-${letter}-${status})`}
+            stroke={borderStroke}
+            strokeWidth="5"
+            strokeLinejoin="round"
+          />
+          <ellipse cx="46" cy="36" rx="8" ry="15" transform="rotate(-22 46 36)" fill="#FFFFFF" opacity="0.65" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 140 115" className="w-full h-full drop-shadow-md">
+          <defs>
+            <linearGradient id={`eggBot-${letter}-${status}`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={status === 'correct' ? '#BBF7D0' : '#FDE68A'} />
+              <stop offset="100%" stopColor={status === 'correct' ? '#4ADE80' : '#F59E0B'} />
+            </linearGradient>
+          </defs>
+          <path
+            d="M14 26 L32 13 L50 29 L70 11 L90 29 L108 13 L126 26 C126 76, 102 106, 70 106 C38 106, 14 76, 14 26 Z"
+            fill={`url(#eggBot-${letter}-${status})`}
+            stroke={borderStroke}
+            strokeWidth="5"
+            strokeLinejoin="round"
+          />
+        </svg>
+      )}
+      <span
+        className={`absolute font-display text-4xl sm:text-5xl font-bold ${
+          variant === 'top' ? 'top-6 sm:top-7' : 'bottom-5 sm:bottom-6'
+        } ${
+          status === 'correct'
+            ? 'text-emerald-900'
+            : status === 'wrong'
+            ? 'text-orange-900'
+            : 'text-amber-950'
+        }`}
+      >
+        {letter}
+      </span>
+    </div>
+  );
+}
+
+function Game3PasangkanHuruf({ onBack, speakText, onResult, onFinish }) {
+  const [level, setLevel] = useState(1);
+  const [pairs, setPairs] = useState([]);
+  const [shuffledLowers, setShuffledLowers] = useState([]);
+  const [userMatches, setUserMatches] = useState({});
+  const [selectedUpper, setSelectedUpper] = useState(null);
+  const [selectedLower, setSelectedLower] = useState(null);
+  const [draggedLower, setDraggedLower] = useState(null);
+  const [checkedResults, setCheckedResults] = useState({});
+  const [feedback, setFeedback] = useState(null);
+
+  const pairCount = level === 1 ? 3 : level === 2 ? 4 : 5;
+
+  const setupRound = useCallback(() => {
+    const picked = [...ALPHABET_DATA].sort(() => Math.random() - 0.5).slice(0, pairCount);
+    setPairs(picked);
+    setShuffledLowers([...picked].sort(() => Math.random() - 0.5));
+    setUserMatches({});
+    setSelectedUpper(null);
+    setSelectedLower(null);
+    setDraggedLower(null);
+    setCheckedResults({});
+    setFeedback(null);
+    speakText(`Tingkat ${level}. Geser atau pasangkan pecahan telur huruf besar dengan huruf kecilnya, lalu tekan Cek Jawaban!`);
+  }, [level, pairCount, speakText]);
+
+  useEffect(() => {
+    setupRound();
+  }, [setupRound]);
+
+  const assignEggPair = (upperKey, lowerVal) => {
+    if (feedback === 'correct') return;
+    audioEngine.playSfx('click');
+
+    setCheckedResults((prev) => {
+      const next = { ...prev };
+      delete next[upperKey];
+      return next;
+    });
+    setFeedback(null);
+
+    setUserMatches((prev) => {
+      const updated = { ...prev };
+      Object.keys(updated).forEach((k) => {
+        if (updated[k] === lowerVal) {
+          delete updated[k];
+        }
+      });
+      updated[upperKey] = lowerVal;
+      return updated;
+    });
+
+    setSelectedUpper(null);
+    setSelectedLower(null);
+    setDraggedLower(null);
+  };
+
+  const handleSelectUpper = (item) => {
+    if (feedback === 'correct' || checkedResults[item.letter] === 'correct') return;
+
+    if (userMatches[item.letter] && !selectedLower) {
+      audioEngine.playSfx('click');
+      setUserMatches((prev) => {
+        const next = { ...prev };
+        delete next[item.letter];
+        return next;
+      });
+      setCheckedResults((prev) => {
+        const next = { ...prev };
+        delete next[item.letter];
+        return next;
+      });
+      return;
+    }
+
+    audioEngine.playSfx('click');
+    speakText(`Telur atas huruf ${item.letter}`);
+    if (selectedLower) {
+      assignEggPair(item.letter, selectedLower);
+    } else {
+      setSelectedUpper(item.letter);
+    }
+  };
+
+  const handleSelectLower = (item) => {
+    if (feedback === 'correct') return;
+    const isLocked = Object.entries(userMatches).some(
+      ([uKey, lVal]) => lVal === item.lower && checkedResults[uKey] === 'correct'
+    );
+    if (isLocked) return;
+
+    audioEngine.playSfx('click');
+    speakText(`Pecahan telur huruf kecil ${item.letter}`);
+    if (selectedUpper) {
+      assignEggPair(selectedUpper, item.lower);
+    } else {
+      setSelectedLower(item.lower);
+    }
+  };
+
+  const handleCheckAnswers = () => {
+    if (Object.keys(userMatches).length < pairs.length) return;
+
+    const evalMap = {};
+    let allCorrect = true;
+
+    pairs.forEach((item) => {
+      const chosenLower = userMatches[item.letter] || '';
+      const isMatch = chosenLower.toLowerCase() === item.lower.toLowerCase();
+      evalMap[item.letter] = isMatch ? 'correct' : 'wrong';
+      if (!isMatch) allCorrect = false;
+    });
+
+    setCheckedResults(evalMap);
+
+    if (allCorrect) {
+      audioEngine.playSfx('correct');
+      pairs.forEach((p) => onResult(p.letter, true));
+      setFeedback('correct');
+      speakText('Luar biasa!');
+    } else {
+      audioEngine.playSfx('wrong');
+      pairs.forEach((p) => {
+        if (evalMap[p.letter] === 'wrong') {
+          onResult(p.letter, false);
+        }
+      });
+      setFeedback('wrong');
+      speakText('Coba lagi! Periksa pecahan telur yang masih kurang pas.');
+    }
+  };
+
+  const handleRetryWrongEggs = () => {
+    setFeedback(null);
+    setUserMatches((prev) => {
+      const kept = {};
+      Object.entries(prev).forEach(([uKey, lVal]) => {
+        if (checkedResults[uKey] === 'correct') {
+          kept[uKey] = lVal;
+        }
+      });
+      return kept;
+    });
+    setCheckedResults((prev) => {
+      const kept = {};
+      Object.entries(prev).forEach(([uKey, status]) => {
+        if (status === 'correct') {
+          kept[uKey] = 'correct';
+        }
+      });
+      return kept;
+    });
+  };
+
+  const allPaired = Object.keys(userMatches).length === pairs.length;
+  const usedLowers = Object.values(userMatches);
+
+  return (
+    <div className="w-full max-w-7xl animate-pop">
+      <div className="bg-white/95 rounded-[2rem] p-4 sm:p-6 border-4 border-amber-300 shadow-2xl">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="px-4 py-1 rounded-full bg-amber-100 text-amber-800 font-extrabold text-sm sm:text-base border-2 border-amber-300">
+              Permainan 3: Pasangkan Telur Huruf • Tingkat {level}
+            </span>
+            <span className="hidden lg:inline text-sm font-extrabold text-slate-600">
+              Geser / ketuk pecahan telur ke sarang yang cocok, lalu tekan <b>CEK JAWABAN</b>!
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            {[1, 2, 3].map((lvl) => (
+              <button
+                key={lvl}
+                onClick={() => {
+                  audioEngine.playSfx('click');
+                  setLevel(lvl);
+                }}
+                className={`px-3.5 py-1.5 rounded-xl font-extrabold text-sm transition cursor-pointer ${
+                  level === lvl
+                    ? 'bg-amber-500 text-white shadow'
+                    : 'bg-amber-100 text-amber-800 hover:bg-amber-200'
+                }`}
+              >
+                Level {lvl}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* TATA LETAK LANDSCAPE 2 KOLOM: KIRI SARANG TELUR ATAS, KANAN PECAHAN TELUR BAWAH & CEK JAWABAN */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch my-2">
+          {/* KOLOM KIRI (7 KOLOM): SARANG TELUR HURUF KAPITAL */}
+          <div className="lg:col-span-7 bg-amber-50/90 rounded-3xl p-4 sm:p-5 border-2 border-amber-200 flex flex-col justify-between">
+            <div className="text-xs sm:text-sm font-extrabold text-amber-800 uppercase tracking-wider mb-3 text-center">
+              Sarang Telur Huruf Kapital (Seret / Ketuk Pasangan ke Sini)
+            </div>
+
+            <div className="flex flex-wrap justify-center items-center gap-3 sm:gap-4 my-auto">
+              {pairs.map((item) => {
+                const pairedLower = userMatches[item.letter];
+                const status = checkedResults[item.letter] || (pairedLower ? 'matched' : 'default');
+                const isSelected = selectedUpper === item.letter;
+
+                return (
+                  <div
+                    key={item.letter}
+                    onDragOver={(e) => e.preventDefault()}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      const droppedLower = e.dataTransfer.getData('text/plain') || draggedLower;
+                      if (droppedLower) {
+                        assignEggPair(item.letter, droppedLower);
+                      }
+                    }}
+                    onClick={() => handleSelectUpper(item)}
+                    className={`flex flex-col items-center p-2 rounded-3xl transition-all cursor-pointer ${
+                      isSelected
+                        ? 'bg-sky-100 ring-4 ring-sky-400 scale-105'
+                        : 'hover:bg-white/80'
+                    }`}
+                  >
+                    <CrackedEggShell variant="top" letter={item.letter} status={status} />
+
+                    <div className="-mt-4 sm:-mt-5">
+                      {pairedLower ? (
+                        <div className="animate-pop">
+                          <CrackedEggShell variant="bottom" letter={pairedLower} status={status} />
+                        </div>
+                      ) : (
+                        <div className="w-28 h-20 sm:w-32 sm:h-24 rounded-b-[3rem] border-4 border-dashed border-amber-400 bg-white/75 flex flex-col items-center justify-center text-amber-600">
+                          <span className="text-xs sm:text-sm font-extrabold">Taruh di sini</span>
+                          <span className="text-[11px] font-bold opacity-80">(Huruf kecil)</span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* KOLOM KANAN (5 KOLOM): PECAHAN TELUR BAWAH & TOMBOL CEK JAWABAN */}
+          <div className="lg:col-span-5 bg-sky-50/90 rounded-3xl p-4 sm:p-5 border-2 border-sky-200 flex flex-col justify-between gap-4">
+            <div>
+              <div className="text-xs sm:text-sm font-extrabold text-sky-800 uppercase tracking-wider mb-3 text-center">
+                Pecahan Telur Huruf Kecil (Geser / Ketuk)
+              </div>
+
+              <div className="flex flex-wrap justify-center gap-3 items-center min-h-[140px]">
+                {shuffledLowers.map((item) => {
+                  const isPlaced = usedLowers.includes(item.lower);
+                  const isSelected = selectedLower === item.lower;
+
+                  if (isPlaced) {
+                    return (
+                      <div
+                        key={item.lower}
+                        className="w-24 h-20 sm:w-28 sm:h-24 rounded-b-[3rem] border-2 border-dashed border-slate-300 bg-slate-100/70 flex items-center justify-center text-slate-400 text-xs font-bold"
+                      >
+                        Terpasang
+                      </div>
+                    );
+                  }
+
+                  return (
+                    <div
+                      key={item.lower}
+                      draggable
+                      onDragStart={(e) => {
+                        setDraggedLower(item.lower);
+                        e.dataTransfer.setData('text/plain', item.lower);
+                      }}
+                      onDragEnd={() => setDraggedLower(null)}
+                      onClick={() => handleSelectLower(item)}
+                      className={`p-1 rounded-3xl transition-transform cursor-grab active:cursor-grabbing hover:scale-105 ${
+                        isSelected ? 'ring-4 ring-sky-500 bg-sky-100 scale-105' : ''
+                      }`}
+                    >
+                      <CrackedEggShell variant="bottom" letter={item.lower} status="default" />
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* TOMBOL BESAR CEK JAWABAN DI PANEL KANAN */}
+            <div className="pt-2">
+              <button
+                onClick={handleCheckAnswers}
+                disabled={!allPaired || feedback === 'correct'}
+                className={`w-full py-4 px-5 rounded-3xl font-display text-xl sm:text-2xl font-bold shadow-xl border-b-8 flex items-center justify-center gap-2.5 transition-all ${
+                  allPaired && feedback !== 'correct'
+                    ? 'bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 active:scale-95 text-white border-emerald-800 cursor-pointer'
+                    : 'bg-slate-200 text-slate-400 border-slate-300 cursor-not-allowed'
+                }`}
+              >
+                <CheckCircle2 className="w-7 h-7 shrink-0" />
+                <span>CEK JAWABAN ({Object.keys(userMatches).length}/{pairs.length})</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {feedback && (
+          <FeedbackOverlay
+            type={feedback}
+            onContinue={() => {
+              if (level < 3) {
+                setLevel((l) => l + 1);
+              } else {
+                onFinish();
+              }
+            }}
+            onRetry={handleRetryWrongEggs}
+          />
+        )}
+
+        <div className="flex flex-wrap justify-between items-center gap-3 mt-4 pt-3 border-t-2 border-slate-100">
+          <button
+            onClick={() => {
+              audioEngine.playSfx('click');
+              setupRound();
+            }}
+            className="px-5 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-extrabold flex items-center gap-2 cursor-pointer"
+          >
+            <RefreshCw className="w-5 h-5" /> Ulangi Permainan
+          </button>
+
+          <button
+            onClick={onBack}
+            className="px-5 py-2.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold flex items-center gap-2 cursor-pointer"
+          >
+            <Home className="w-5 h-5" /> Kembali ke Menu
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * ============================================================================
+ * 6. PERMAINAN 4: CARI HURUF AWAL (LANDSCAPE 2-KOLOM)
+ * ============================================================================
+ */
+function Game4CariHurufAwal({ onBack, speakText, onResult, onFinish }) {
+  const TOTAL_QUESTIONS = 8;
+  const [questionNum, setQuestionNum] = useState(1);
+  const [target, setTarget] = useState(null);
+  const [options, setOptions] = useState([]);
+  const [feedback, setFeedback] = useState(null);
+  const [sessionScore, setSessionScore] = useState(0);
+  const [completed, setCompleted] = useState(false);
+
+  const generateQuestion = useCallback(() => {
+    const shuffled = [...ALPHABET_DATA].sort(() => Math.random() - 0.5);
+    const chosenTarget = shuffled[0];
+    const distractors = shuffled.slice(1, 4);
+    const allChoices = [chosenTarget, ...distractors].sort(() => Math.random() - 0.5);
+
+    setTarget(chosenTarget);
+    setOptions(allChoices);
+    setFeedback(null);
+    setTimeout(() => {
+      speakText(`Gambar apa ini? ${chosenTarget.word}. Pilih huruf awal kata ${chosenTarget.word}!`);
+    }, 200);
+  }, [speakText]);
+
+  useEffect(() => {
+    generateQuestion();
+  }, [generateQuestion]);
+
+  const handleSelect = (choice) => {
+    if (!target || feedback === 'correct') return;
+
+    if (choice.letter === target.letter) {
+      audioEngine.playSfx('correct');
+      setFeedback('correct');
+      setSessionScore((s) => s + 1);
+      onResult(target.letter, true);
+      speakText('Luar biasa!');
+    } else {
+      audioEngine.playSfx('wrong');
+      setFeedback('wrong');
+      onResult(target.letter, false);
+      speakText(`Coba lagi! Perhatikan huruf pertama dari kata ${target.word}`);
+    }
+  };
+
+  const handleNext = () => {
+    audioEngine.playSfx('click');
+    if (questionNum >= TOTAL_QUESTIONS) {
+      setCompleted(true);
+      speakText('Hebat! Kamu telah menyelesaikan permainan Cari Huruf Awal!');
+    } else {
+      setQuestionNum((q) => q + 1);
+      generateQuestion();
+    }
+  };
+
+  if (completed) {
+    return (
+      <SessionSummaryCard
+        title="Cari Huruf Awal Selesai!"
+        score={sessionScore}
+        total={TOTAL_QUESTIONS}
+        onReplay={() => {
+          setQuestionNum(1);
+          setSessionScore(0);
+          setCompleted(false);
+          generateQuestion();
+        }}
+        onViewStars={onFinish}
+        onMenu={onBack}
+      />
+    );
+  }
+
+  return (
+    <div className="w-full max-w-6xl animate-pop">
+      <div className="bg-white/95 rounded-[2rem] p-4 sm:p-6 border-4 border-emerald-300 shadow-2xl">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span className="px-4 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-sm sm:text-base border-2 border-emerald-300">
+            Permainan 4: Cari Huruf Awal • Soal {questionNum} / {TOTAL_QUESTIONS}
+          </span>
+          <div className="flex items-center gap-1.5 font-extrabold text-amber-600">
+            <Star className="w-5 h-5 fill-amber-400 text-amber-500" /> Skor Sesi: {sessionScore}
+          </div>
+        </div>
+
+        <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-4">
+          <div
+            className="h-full bg-emerald-500 transition-all duration-300"
+            style={{ width: `${(questionNum / TOTAL_QUESTIONS) * 100}%` }}
+          />
+        </div>
+
+        {/* Tata Letak Landscape 2 Kolom: Kiri Gambar Benda, Kanan 4 Pilihan Huruf */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center my-2">
+          {target && (
+            <div
+              onClick={() => {
+                audioEngine.playSfx('click');
+                speakText(target.word);
+              }}
+              className={`md:col-span-5 ${target.bg} rounded-3xl p-5 border-4 ${target.border} text-center cursor-pointer hover:scale-[1.02] transition shadow-inner flex flex-col items-center justify-center`}
+            >
+              <ItemIllustration letter={target.letter} className="w-36 h-36 sm:w-44 sm:h-44" />
+              <div className="font-display text-3xl sm:text-4xl font-bold tracking-widest text-slate-800 mt-2 uppercase">
+                <span className={`${target.text} underline decoration-4`}>
+                  {target.word[0]}
+                </span>
+                {target.word.slice(1)}
+              </div>
+              <p className="text-sm font-bold text-slate-600 mt-1">
+                Pilih huruf pertama dari nama benda!
+              </p>
+            </div>
+          )}
+
+          <div className="md:col-span-7 grid grid-cols-2 gap-4">
+            {options.map((opt) => (
+              <button
+                key={opt.letter}
+                onClick={() => handleSelect(opt)}
+                className={`py-8 sm:py-10 rounded-3xl bg-gradient-to-br ${opt.color} text-white font-display text-6xl sm:text-7xl font-bold shadow-xl border-b-8 border-black/20 hover:scale-105 active:scale-95 transition cursor-pointer`}
+              >
+                {opt.letter}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {feedback && (
+          <FeedbackOverlay
+            type={feedback}
+            onContinue={handleNext}
+            onRetry={() => {
+              setFeedback(null);
+              if (target) speakText(`Pilih huruf awal kata ${target.word}`);
+            }}
+          />
+        )}
+
+        <div className="flex flex-wrap justify-between items-center gap-3 mt-4 pt-3 border-t-2 border-slate-100">
+          <button
+            onClick={() => {
+              audioEngine.playSfx('click');
+              generateQuestion();
+            }}
+            className="px-5 py-2.5 rounded-2xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold flex items-center gap-2 cursor-pointer"
+          >
+            <RefreshCw className="w-5 h-5" /> Ulangi
+          </button>
+
+          <button
+            onClick={onBack}
+            className="px-5 py-2.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold flex items-center gap-2 cursor-pointer"
+          >
+            <Home className="w-5 h-5" /> Kembali
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * ============================================================================
+ * 7. PERMAINAN 5: BINTANG DAN ULANGI (PENGHARGAAN & EVALUASI NYATA)
+ * ============================================================================
+ */
+function Game5BintangUlangi({ progress, studentName, onBack, onLearnAgain, onPlayQuiz, onReset, speakText }) {
+  const totalAttempts = progress.correctCount + progress.wrongCount;
+  const percentage =
+    totalAttempts > 0 ? Math.round((progress.correctCount / totalAttempts) * 100) : 0;
+
+  useEffect(() => {
+    speakText(
+      `Hebat ${studentName || ''}! Kamu telah mengumpulkan ${progress.correctCount} bintang! Terus semangat berpetualang mengenal huruf.`
+    );
+  }, [progress.correctCount, speakText, studentName]);
+
+  return (
+    <div className="w-full max-w-4xl bg-white/95 rounded-[2.5rem] p-6 sm:p-8 border-4 border-emerald-400 shadow-2xl animate-pop">
+      <div className="text-center mb-6">
+        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-yellow-100 border-4 border-yellow-400 mb-3 animate-float">
+          <Trophy className="w-11 h-11 text-yellow-500" />
+        </div>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-emerald-700">
+          Bintang dan Penghargaan {studentName ? `— ${studentName}` : ''}
+        </h2>
+        <p className="text-slate-600 font-bold mt-1">
+          Hasil belajar nyata dari petualangan bermainmu!
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+        <div className="bg-amber-50 rounded-3xl p-5 border-4 border-amber-300 text-center">
+          <Star className="w-10 h-10 text-amber-500 fill-amber-400 mx-auto mb-1" />
+          <div className="font-display text-4xl sm:text-5xl font-bold text-amber-600">
+            {progress.correctCount}
+          </div>
+          <div className="font-extrabold text-amber-800 text-sm sm:text-base mt-1">
+            Jumlah Bintang &amp; Jawaban Benar
+          </div>
+        </div>
+
+        <div className="bg-sky-50 rounded-3xl p-5 border-4 border-sky-300 text-center">
+          <Award className="w-10 h-10 text-sky-500 mx-auto mb-1" />
+          <div className="font-display text-4xl sm:text-5xl font-bold text-sky-600">
+            {percentage}%
+          </div>
+          <div className="font-extrabold text-sky-800 text-sm sm:text-base mt-1">
+            Persentase Keberhasilan
+          </div>
+        </div>
+
+        <div className="bg-emerald-50 rounded-3xl p-5 border-4 border-emerald-300 text-center">
+          <BookOpen className="w-10 h-10 text-emerald-500 mx-auto mb-1" />
+          <div className="font-display text-4xl sm:text-5xl font-bold text-emerald-600">
+            {progress.masteredLetters.length}/26
+          </div>
+          <div className="font-extrabold text-emerald-800 text-sm sm:text-base mt-1">
+            Huruf Dikuasai
+          </div>
+        </div>
+      </div>
+
+      {progress.correctCount > 0 && (
+        <div className="flex flex-wrap justify-center gap-1.5 mb-6 p-3 bg-yellow-50 rounded-2xl border-2 border-yellow-200">
+          {Array.from({ length: Math.min(progress.correctCount, 20) }).map((_, i) => (
+            <Star
+              key={i}
+              className="w-7 h-7 text-yellow-500 fill-yellow-400 animate-bounce"
+              style={{ animationDelay: `${i * 0.06}s` }}
+            />
+          ))}
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div className="bg-emerald-50/80 rounded-3xl p-5 border-2 border-emerald-300">
+          <h3 className="font-display text-xl font-bold text-emerald-700 mb-3 flex items-center gap-2">
+            <CheckCircle2 className="w-6 h-6" /> Huruf Sudah Dikuasai
+          </h3>
+          {progress.masteredLetters.length > 0 ? (
+            <div className="flex flex-wrap gap-2">
+              {progress.masteredLetters.map((ltr) => (
+                <span
+                  key={ltr}
+                  className="w-11 h-11 rounded-2xl bg-emerald-500 text-white font-display text-2xl font-bold flex items-center justify-center shadow"
+                >
+                  {ltr}
+                </span>
+              ))}
+            </div>
+          ) : (
+            <p className="text-slate-600 font-semibold text-sm">
+              Belum ada huruf tercatat. Ayo mainkan permainan tebak huruf!
+            </p>
+          )}
+        </div>
+
+        <div className="bg-orange-50/80 rounded-3xl p-5 border-2 border-orange-300">
+          <h3 className="font-display text-xl font-bold text-orange-700 mb-3 flex items-center gap-2">
+            <Sparkles className="w-6 h-6" /> Huruf Perlu Dipelajari Lagi
+          </h3>
+          {progress.reviewLetters.length > 0 ? (
+            <div className="flex flex-wrap gap-2">
+              {progress.reviewLetters.map((ltr) => (
+                <span
+                  key={ltr}
+                  className="w-11 h-11 rounded-2xl bg-orange-400 text-white font-display text-2xl font-bold flex items-center justify-center shadow"
+                >
+                  {ltr}
+                </span>
+              ))}
+            </div>
+          ) : (
+            <p className="text-slate-600 font-semibold text-sm">
+              Hebat! Tidak ada huruf yang tertinggal saat ini.
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <button
+          onClick={onPlayQuiz}
+          className="py-4 px-5 rounded-2xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-extrabold text-lg flex items-center justify-center gap-2 shadow-md border-b-4 border-amber-700 cursor-pointer"
+        >
+          <RefreshCw className="w-6 h-6" /> ULANGI PERMAINAN
+        </button>
+
+        <button
+          onClick={onLearnAgain}
+          className="py-4 px-5 rounded-2xl bg-sky-500 hover:bg-sky-600 active:scale-95 text-white font-extrabold text-lg flex items-center justify-center gap-2 shadow-md border-b-4 border-sky-700 cursor-pointer"
+        >
+          <BookOpen className="w-6 h-6" /> BELAJAR LAGI
+        </button>
+
+        <button
+          onClick={onBack}
+          className="py-4 px-5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-extrabold text-lg flex items-center justify-center gap-2 shadow-md border-b-4 border-emerald-700 cursor-pointer"
+        >
+          <Home className="w-6 h-6" /> MENU UTAMA
+        </button>
+      </div>
+
+      {totalAttempts > 0 && (
+        <div className="mt-4 text-center">
+          <button
+            onClick={onReset}
+            className="text-xs font-extrabold text-slate-400 hover:text-rose-500 underline cursor-pointer"
+          >
+            Atur Ulang Skor &amp; Bintang Sesi Ini
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * ============================================================================
+ * 8. HALAMAN MENU PENGEMBANG (SURYANI, S.PD.,GR. + UNGGAH FOTO PROFIL)
+ * ============================================================================
+ */
+function DeveloperScreen({ onBack, photo, onUpdatePhoto }) {
+  const fileInputRef = useRef(null);
+
+  const handleFileChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        audioEngine.playSfx('correct');
+        onUpdatePhoto(reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  return (
+    <div className="w-full max-w-2xl bg-white/95 rounded-[2.5rem] p-6 sm:p-10 border-4 border-sky-400 shadow-2xl text-center animate-pop">
+      <span className="px-4 py-1.5 rounded-full bg-sky-100 text-sky-800 font-extrabold text-sm border-2 border-sky-300">
+        Profil Pengembang Media Pembelajaran
+      </span>
+
+      <div className="relative w-36 h-36 sm:w-44 sm:h-44 mx-auto my-6">
+        <div className="w-full h-full rounded-full overflow-hidden border-4 border-amber-400 shadow-xl bg-sky-100 flex items-center justify-center">
+          {photo ? (
+            <img
+              src={photo}
+              alt="Foto Profil Suryani, S.Pd.,Gr."
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <User className="w-20 h-20 text-sky-500" />
+          )}
+        </div>
+
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/*"
+          onChange={handleFileChange}
+          className="hidden"
+        />
+      </div>
+
+      <div className="flex flex-wrap justify-center gap-2 mb-6">
+        <button
+          onClick={() => fileInputRef.current?.click()}
+          className="px-4 py-2 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-sm flex items-center gap-1.5 shadow border-b-4 border-sky-700 cursor-pointer"
+        >
+          <Upload className="w-4 h-4" />
+          {photo ? 'Ganti Foto Profil' : 'Unggah Foto Profil'}
+        </button>
+
+        {photo && (
+          <button
+            onClick={() => {
+              audioEngine.playSfx('click');
+              onUpdatePhoto(null);
+            }}
+            className="px-4 py-2 rounded-2xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-extrabold text-sm flex items-center gap-1.5 border border-rose-300 cursor-pointer"
+          >
+            <Trash2 className="w-4 h-4" /> Hapus Foto
+          </button>
+        )}
+      </div>
+
+      <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-800">
+        Suryani, S.Pd.,Gr.
+      </h1>
+      <p className="text-lg font-extrabold text-sky-600 mt-1">
+        Pengembang Media Pembelajaran
+      </p>
+
+      <div className="my-5 p-5 rounded-3xl bg-amber-50 border-2 border-amber-200 text-left sm:text-center">
+        <div className="font-display text-xl font-bold text-amber-700 mb-2">
+          PETUCA (Petualang Huruf Ceria)
+        </div>
+        <p className="text-slate-700 font-semibold text-base sm:text-lg leading-relaxed">
+          &ldquo;PETUCA merupakan media pembelajaran interaktif yang dirancang untuk membantu peserta didik mengenal huruf alfabet melalui permainan yang menyenangkan, visual yang menarik, dan audio pembelajaran.&rdquo;
+        </p>
+      </div>
+
+      <button
+        onClick={onBack}
+        className="w-full sm:w-auto px-10 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-extrabold text-lg flex items-center justify-center gap-2 mx-auto shadow-lg border-b-4 border-emerald-700 cursor-pointer"
+      >
+        <Home className="w-6 h-6" /> KEMBALI KE MENU UTAMA
+      </button>
+    </div>
+  );
+}
+
+/**
+ * ============================================================================
+ * KOMPONEN BANTU: POPUP UMPAN BALIK JAWABAN DI TENGAH LAYAR & RINGKASAN SESI
+ * ============================================================================
+ */
+function FeedbackOverlay({ type, onContinue, onRetry }) {
+  const isCorrect = type === 'correct';
+  return (
+    <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div
+        className={`w-full max-w-md p-6 sm:p-8 rounded-[2.5rem] border-4 text-center shadow-2xl animate-pop ${
+          isCorrect
+            ? 'bg-emerald-50 border-emerald-400'
+            : 'bg-amber-50 border-amber-400'
+        }`}
+      >
+        <FeedbackCharacter isCorrect={isCorrect} />
+        <h3
+          className={`font-display text-4xl sm:text-5xl font-bold mt-2 ${
+            isCorrect ? 'text-emerald-600' : 'text-amber-600'
+          }`}
+        >
+          {isCorrect ? 'LUAR BIASA!' : 'COBA LAGI!'}
+        </h3>
+
+        {isCorrect ? (
+          <button
+            onClick={onContinue}
+            className="mt-5 w-full py-4 px-8 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-extrabold text-xl sm:text-2xl inline-flex items-center justify-center gap-2 shadow-lg border-b-4 border-emerald-700 cursor-pointer"
+          >
+            <span>LANJUTKAN</span>
+            <ArrowRight className="w-7 h-7" />
+          </button>
+        ) : (
+          <button
+            onClick={onRetry}
+            className="mt-5 w-full py-4 px-8 rounded-2xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-extrabold text-xl sm:text-2xl inline-flex items-center justify-center gap-2 shadow-lg border-b-4 border-amber-700 cursor-pointer"
+          >
+            <RotateCcw className="w-7 h-7" />
+            <span>COBA LAGI</span>
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * ============================================================================
+ * 1. HALAMAN PEMBUKA (SPLASH SCREEN FULL-BLEED TANPA TERPOTONG)
+ * ============================================================================
+ */
+function SplashScreen({ onStart, studentName, onOpenStudentModal }) {
+  const [coverFailed, setCoverFailed] = useState(false);
+
+  return (
+    <div className="fixed inset-0 w-screen h-screen overflow-hidden bg-gradient-to-b from-sky-300 via-sky-200 to-emerald-200 flex items-center justify-center z-20">
+      {!coverFailed ? (
+        <img
+          src="https://i.imgur.com/w21SycL.png"
+          alt="PETUCA - Petualang Huruf Ceria"
+          onError={() => setCoverFailed(true)}
+          className="w-full h-full object-contain select-none"
+        />
+      ) : (
+        <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center">
+          <h1 className="font-display text-6xl sm:text-8xl font-bold text-amber-500 drop-shadow-[0_6px_0_rgba(180,83,9,0.9)]">
+            PETUCA
+          </h1>
+          <p className="font-display text-2xl sm:text-4xl font-bold text-sky-800 mt-2">
+            Petualang Huruf Ceria
+          </p>
+        </div>
+      )}
+
+      {/* Tombol Aksi di Bagian Bawah Halaman Pembuka */}
+      <div className="fixed bottom-4 sm:bottom-6 inset-x-0 z-30 flex flex-wrap items-center justify-center gap-3 sm:gap-4 px-4">
+        <button
+          onClick={onOpenStudentModal}
+          className="px-5 sm:px-7 py-3.5 sm:py-4 rounded-full bg-white/95 hover:bg-amber-50 active:scale-95 text-sky-800 font-display text-lg sm:text-2xl font-bold shadow-xl border-4 border-sky-400 flex items-center gap-2 transition cursor-pointer"
+        >
+          <Smile className="w-6 h-6 sm:w-7 sm:h-7 text-sky-600" />
+          <span>{studentName ? `Siswa: ${studentName}` : 'ISI NAMA SISWA'}</span>
+        </button>
+
+        <button
+          onClick={onStart}
+          className="px-8 sm:px-12 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-emerald-500 via-green-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 active:scale-95 text-white font-display text-2xl sm:text-4xl font-bold tracking-wider shadow-2xl border-b-8 border-emerald-800 flex items-center gap-3 transition cursor-pointer animate-bounce"
+        >
+          <Play className="w-7 h-7 sm:w-9 sm:h-9 fill-white" />
+          <span>MULAI</span>
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * ============================================================================
+ * KOMPONEN RINGKASAN AKHIR SESI PERMAINAN
+ * ============================================================================
+ */
+function SessionSummaryCard({ title, score, total, onReplay, onViewStars, onMenu }) {
+  return (
+    <div className="w-full max-w-xl bg-white/95 rounded-[2.5rem] p-6 sm:p-8 border-4 border-amber-400 shadow-2xl text-center animate-pop">
+      <FeedbackCharacter isCorrect={true} />
+
+      <h2 className="font-display text-3xl sm:text-4xl font-bold text-emerald-700 mt-3">
+        {title}
+      </h2>
+
+      <div className="my-5 p-4 rounded-3xl bg-amber-50 border-2 border-amber-300 flex items-center justify-center gap-3">
+        <Star className="w-10 h-10 text-yellow-500 fill-yellow-400" />
+        <span className="font-display text-3xl sm:text-4xl font-bold text-amber-700">
+          {score} / {total} Bintang
+        </span>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+        <button
+          onClick={onReplay}
+          className="py-3.5 px-4 rounded-2xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-extrabold text-base flex items-center justify-center gap-2 shadow-md border-b-4 border-amber-700 cursor-pointer"
+        >
+          <RefreshCw className="w-5 h-5" /> Main Lagi
+        </button>
+
+        <button
+          onClick={onViewStars}
+          className="py-3.5 px-4 rounded-2xl bg-sky-500 hover:bg-sky-600 active:scale-95 text-white font-extrabold text-base flex items-center justify-center gap-2 shadow-md border-b-4 border-sky-700 cursor-pointer"
+        >
+          <Trophy className="w-5 h-5" /> Lihat Bintang
+        </button>
+
+        <button
+          onClick={onMenu}
+          className="py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-extrabold text-base flex items-center justify-center gap-2 shadow-md border-b-4 border-emerald-700 cursor-pointer"
+        >
+          <Home className="w-5 h-5" /> Menu Utama
+        </button>
+      </div>
+    </div>
+  );
+}
